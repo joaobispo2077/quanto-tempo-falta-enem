@@ -1,1 +1,9 @@
 progress.md
+
+node_modules/
+.codex/config.toml
+
+dist/
+reports/
+test-results/
+playwright-report/

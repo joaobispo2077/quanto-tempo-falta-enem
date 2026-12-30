@@ -1,0 +1,186 @@
+{
+	"preparation": "Préparation",
+	"title": "Méthodes de révision",
+	"intro": "Choisis une méthode pour voir comment l’appliquer aux questions de l’ENEM.",
+	"technique": "Méthode",
+	"view": "Voir les exemples",
+	"benefits": "Les atouts de la méthode",
+	"ai": "Comment utiliser l’IA",
+	"examples": "Exemples pour l’ENEM",
+	"reference": "Référence",
+	"back": "Retour aux méthodes",
+	"methods": [
+		{
+			"name": "Feynman",
+			"title": "La méthode Feynman",
+			"alt": "Un élève explique à une camarade un schéma dessiné au tableau.",
+			"caption": "Expliquer un sujet avec tes propres mots t’aide à repérer les points à revoir.",
+			"description": "Richard Feynman, prix Nobel de physique, savait expliquer des idées complexes avec des mots simples. Pour essayer la méthode qu’il a inspirée, choisis un sujet, ferme ton cahier et présente-le à une personne qui le découvre. Chaque fois que tu hésites ou que tu emploies un terme que tu ne sais pas définir, note la question qui se pose. Vérifie ce point dans ton cours, puis reprends ton explication avec un exemple de la vie courante. Tu peux aussi t’exercer à voix haute ou par écrit, même sans interlocuteur.",
+			"benefits": [
+				"Aide à faire le lien entre les idées.",
+				"Révèle les lacunes dans tes connaissances.",
+				"Développe l’esprit critique et l’autonomie."
+			],
+			"ai": [
+				"Soumets ton explication à ChatGPT, Grok, Meta AI, Gemini ou DeepSeek. Demande à l’outil de poser les questions d’un élève qui découvre le sujet.",
+				"Demande si tu as sauté une étape du raisonnement.",
+				"Vérifie les suggestions à l’aide de ton cours et reformule les passages qui ont soulevé des questions."
+			],
+			"examples": [
+				[
+					"Philosophie (L’éthique de Kant)",
+					"« Est-il moralement acceptable de mentir pour protéger un ami ? » Pars de ce dilemme pour expliquer l’impératif catégorique de Kant. Demande à ChatGPT de défendre le point de vue utilitariste et compare les arguments."
+				],
+				[
+					"Biologie (Écologie)",
+					"Raconte le voyage d’un atome de carbone dans la nature. Demande à l’IA de repérer les étapes du cycle que tu as oubliées, comme la combustion."
+				],
+				[
+					"Mathématiques (Fonctions affines)",
+					"Une livraison coûte 5 réais, plus 2 réais par kilomètre. Explique comment le prix varie avec la distance et demande à l’IA de vérifier ton raisonnement."
+				],
+				[
+					"Littérature (Modernisme)",
+					"Résume les grandes idées du modernisme brésilien. Demande à l’IA de jouer le rôle d’un élève étranger qui s’interroge sur le contexte historique et culturel du mouvement."
+				]
+			]
+		},
+		{
+			"name": "Pomodoro",
+			"title": "La méthode Pomodoro",
+			"alt": "Une élève écrit dans son cahier à côté d’un minuteur en forme de tomate.",
+			"caption": "Alterne de courtes périodes de concentration et des pauses pour te reposer.",
+			"description": "Dans les années 1980, l’Italien Francesco Cirillo a utilisé un minuteur de cuisine en forme de tomate pour organiser ses révisions. C’est de là que vient le nom de la méthode. En italien, pomodoro signifie « tomate ». Choisis une tâche précise, comme résoudre trois problèmes de géométrie. Règle le minuteur sur 25 minutes et consacre-toi à cette tâche. À la sonnerie, note où tu en es et fais une pause de 5 minutes. Après quatre séances, prends une pause plus longue. Une montre ou le minuteur de ton téléphone suffit pour trouver ton rythme.",
+			"benefits": [
+				"Aide à se concentrer sur une tâche à la fois.",
+				"Ménage des temps de repos avant que la fatigue s’installe.",
+				"Facilite la mise en place d’habitudes de travail."
+			],
+			"ai": [
+				"Indique tes disponibilités à l’IA et demande un programme de révision pour la semaine, pauses comprises.",
+				"Demande un objectif précis et réalisable pour chaque séance de 25 minutes.",
+				"À la fin de la séance, résume ce que tu as appris. Après la pause, demande à ChatGPT de relire ton résumé."
+			],
+			"examples": [
+				[
+					"Biologie (Physiologie humaine)",
+					"Consacre une séance à chaque système du corps humain. Après la pause, demande à ChatGPT de t’interroger sur les fonctions des organes étudiés."
+				],
+				[
+					"Mathématiques (Géométrie dans l’espace)",
+					"Étudie un solide par séance. Demande à l’IA un problème concret, comme le calcul du volume d’un réservoir d’eau cylindrique."
+				],
+				[
+					"Géographie (Espaces agricoles)",
+					"Étudie les grandes propriétés agricoles, puis les effets de l’usage des sols sur l’environnement à la séance suivante. Rédige un paragraphe qui relie les deux sujets et demande à l’IA de relire ton argumentation."
+				],
+				[
+					"Histoire (L’ère Vargas)",
+					"Consacre une séance à chaque phase de l’ère Vargas au Brésil. À la fin de chaque séance, demande à ChatGPT un questionnaire à choix multiple et justifie tes réponses."
+				]
+			]
+		},
+		{
+			"name": "Pareto",
+			"title": "Le principe de Pareto (80/20)",
+			"alt": "Un élève observe une balance avec des livres du côté des 20 % et un trophée du côté des 80 %.",
+			"caption": "Sers-toi de la règle des 80/20 pour choisir les points à revoir en premier. Les proportions varient selon les personnes.",
+			"description": "Au XIXᵉ siècle, l’économiste italien Vilfredo Pareto a observé qu’une faible part de la population possédait une grande partie des terres en Italie. L’idée qu’un petit nombre de facteurs peut expliquer une grande part d’un résultat porte aujourd’hui son nom. Pour préparer l’ENEM, classe par thème les erreurs de tes derniers examens blancs et repère celles qui reviennent souvent. Commence tes révisions par ces points et garde du temps pour les autres matières. Le rapport 80/20 sert de repère pour t’organiser. Il ne permet de prédire ni ta note ni les sujets de l’examen.",
+			"benefits": [
+				"Aide à choisir par où commencer les révisions.",
+				"Met en évidence les difficultés communes à plusieurs questions.",
+				"Permet de suivre ses progrès d’un examen blanc à l’autre."
+			],
+			"ai": [
+				"Demande à l’IA de classer par thème les questions des annales auxquelles tu as mal répondu.",
+				"Vérifie tes réponses dans les corrigés officiels. Demande des exercices sur tes erreurs les plus fréquentes.",
+				"Demande un programme qui donne la priorité à ces difficultés tout en prévoyant du temps pour les autres sujets. Adapte-le après le prochain examen blanc."
+			],
+			"examples": [
+				[
+					"Biologie (Écologie)",
+					"Révise les interactions entre espèces et les cycles naturels. Montre tes réponses à l’IA et demande-lui de repérer les notions que tu as confondues plusieurs fois."
+				],
+				[
+					"Mathématiques (Arithmétique)",
+					"Regroupe tes erreurs selon qu’elles portent sur les pourcentages, la règle de trois, les rapports ou les proportions. Demande à ChatGPT des problèmes d’achats et de remises sur le point le plus difficile."
+				],
+				[
+					"Littérature (Romantisme et modernisme)",
+					"Choisis des extraits dans les annales. Demande à l’IA de comparer les auteurs et les styles des deux mouvements, puis retrouve ces différences dans les textes."
+				],
+				[
+					"Géographie (Démographie)",
+					"Utilise des graphiques sur les migrations, l’urbanisation et les inégalités. Demande à ChatGPT de t’interroger sur leur interprétation et appuie tes réponses sur les données."
+				]
+			]
+		}
+	],
+	"notes": "Sources et responsabilité",
+	"disclaimer": "Ce site n’est pas un canal officiel de l’ENEM. Les exemples s’inspirent des épreuves des années précédentes. Consulte le site de l’INEP pour vérifier les dates, les avis officiels, le calendrier et les changements apportés à l’examen.",
+	"materials": "Varie tes révisions en associant les annales et les cours à d’autres supports. Les guides manga présentés ici sont en portugais. Ils expliquent des notions de sciences et de mathématiques à travers des récits illustrés.",
+	"official": "INEP · Site officiel de l’ENEM",
+	"library": "Bibliothèque",
+	"guides": "Guides manga",
+	"guidesIntro": "Révise en lisant des bandes dessinées.",
+	"subjects": [
+		"Biologie",
+		"Physique",
+		"Mathématiques"
+	],
+	"search": "Chercher sur Amazon",
+	"more": "Trouver d’autres guides",
+	"backSubjects": "Retour aux matières",
+	"books": [
+		[
+			"Biologie moléculaire",
+			"ADN, gènes et protéines"
+		],
+		[
+			"Électricité",
+			"Tension, intensité et résistance"
+		],
+		[
+			"Algèbre linéaire",
+			"Vecteurs et matrices"
+		],
+		[
+			"Mécanique classique",
+			"Force et mouvement"
+		],
+		[
+			"Statistiques",
+			"Graphiques, moyenne et dispersion"
+		],
+		[
+			"Physiologie",
+			"Organes et systèmes du corps"
+		],
+		[
+			"Dynamique des fluides",
+			"Pression et écoulement"
+		],
+		[
+			"Biochimie",
+			"Enzymes et métabolisme"
+		],
+		[
+			"Circuits électroniques",
+			"Courant et transistors"
+		],
+		[
+			"Nombres complexes",
+			"Parties réelle et imaginaire"
+		]
+	],
+	"origin": "Comment sont-ils nés ?",
+	"originText": "La collection est née au Japon, où des spécialistes et des artistes de manga ont uni leurs talents pour enseigner les sciences et les mathématiques par la bande dessinée. Les guides ont rejoint les écoles et les bibliothèques d’autres pays, dont les États-Unis. Au Brésil, Novatec publie la collection en portugais. Pour réviser, choisis une scène, explique la notion avec tes propres mots et réponds à une question sur le sujet.",
+	"impact": "Impact sur la société",
+	"impactList": [
+		"Les histoires éveillent la curiosité pour des sujets nouveaux.",
+		"Les dessins aident à visualiser des processus difficiles à décrire par les mots seuls.",
+		"L’association du texte et de l’image offre plusieurs façons d’aborder une notion.",
+		"Discuter des choix des personnages peut encourager la lecture, l’esprit critique et la découverte d’autres cultures."
+	],
+	"rights": "Tous droits réservés."
+}
