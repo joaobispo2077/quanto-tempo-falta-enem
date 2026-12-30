@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    name: Check and build site
+    name: ${{ github.event_name == 'pull_request' && 'Check and build site' || 'Check and build branch' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -71,7 +71,7 @@ jobs:
           retention-days: 7
 
   browsers:
-    name: Playwright (${{ matrix.browser }})
+    name: ${{ github.event_name == 'pull_request' && 'Playwright' || 'Branch Playwright' }} (${{ matrix.browser }})
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 45

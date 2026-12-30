@@ -59,13 +59,18 @@ for (const width of [360, 1440]) {
 		await expect(images).toHaveCount(2);
 		for (const image of await images.all()) {
 			await image.scrollIntoViewIfNeeded();
-			await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-			const ratios = await image.evaluate(img => ({
-				source: img.naturalWidth / img.naturalHeight,
-				rendered: img.clientWidth / img.clientHeight,
-			}));
-			expect(ratios.source).toBeCloseTo(1.5, 2);
-			expect(ratios.rendered).toBeCloseTo(1.5, 1);
+			// A lazy picture may switch sources during scrolling. Measure the decoded image.
+			await expect(async () => {
+				const ratios = await image.evaluate(async img => {
+					await img.decode();
+					return {
+						source: img.naturalWidth / img.naturalHeight,
+						rendered: img.clientWidth / img.clientHeight,
+					};
+				});
+				expect(ratios.source).toBeCloseTo(1.5, 2);
+				expect(ratios.rendered).toBeCloseTo(1.5, 1);
+			}).toPass({ timeout: 5000 });
 		}
 	});
 }
