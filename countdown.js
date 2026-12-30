@@ -1,144 +1,138 @@
-const eventDate = new Date(2026, 10, 8, 13, 0, 0, 0);
-const tableMetadataBeforeExam = window.tableMetadataBeforeExam || null;
+// A deadline without an explicit zone would depend on the visitor's device.
+export function parseDeadline(value) {
+	if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$/.test(value)) return NaN;
+	const date = new Date(value.slice(0, 10) + 'T00:00:00Z');
+	if (Number(value.slice(11, 13)) > 23 || isNaN(date) || !date.toISOString().startsWith(value.slice(0, 10))) return NaN;
+	return Date.parse(value);
+}
 
-const cursiveDate = new Intl.DateTimeFormat("pt-BR", {
-	month: "long",
-	day: "numeric",
-	year: "numeric",
-}).format(eventDate);
+export function remaining(milliseconds) {
+	if (!Number.isFinite(milliseconds)) return ['--', '--', '--', '--'];
+	const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+	return [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+		Math.floor(seconds / 60) % 60, seconds % 60].map(n => String(n).padStart(2, '0'));
+}
 
-document.querySelector(".footer-container > p").textContent =
-	`O próximo ENEM será em ${cursiveDate}`;
+const segments = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
+const positions = ['7 6', '57 6', '57 56', '7 106', '7 56', '7 6', '7 56'];
 
-function renderTableMetadataBeforeExam(info) {
-	const metadataCard = document.getElementById("table-metadata-before-exam-card");
-	if (!metadataCard) return;
+function digital(face, value, period) {
+	const active = Math.ceil(60 * Math.min(1, Number(value) / period));
+	const digits = [...value].map(digit => {
+		const bars = positions.map((xy, i) => {
+			const letter = 'abcdefg'[i];
+			const rotate = 'adg'.includes(letter) ? '' : 'rotate(90)';
+			const fill = segments[digit].includes(letter) ? 'currentColor' : '#0c3038';
+			return `<path transform="translate(${xy}) ${rotate}" fill="${fill}" d="M1 0 7 -6H43L49 0 43 6H7Z"/>`;
+		});
+		return `<svg viewBox="0 0 64 112">${bars.join('')}</svg>`;
+	});
+	face.innerHTML = `<span data-ring data-value="${Number(value)}" data-active="${active}" style="--angle:${active * 6}deg"></span>
+		<span data-segments data-value="${value}">${digits.join('')}</span>`;
+}
 
-	const hasTimeline = Array.isArray(info?.timeline) && info.timeline.length > 0;
-	if (!info || !hasTimeline) {
-		metadataCard.hidden = true;
-		metadataCard.innerHTML = "";
-		metadataCard.removeAttribute("role");
-		metadataCard.removeAttribute("tabindex");
-		metadataCard.removeAttribute("aria-label");
-		metadataCard.onclick = null;
-		metadataCard.onkeydown = null;
-		return;
-	}
+function flip(face, previous, next) {
+	// The new upper half is underneath the outgoing flap. The lower one opens last.
+	face.innerHTML = `<span class="upper">${next}</span><span class="lower">${previous}</span>
+		<span class="upper outgoing">${previous}</span><span class="lower incoming">${next}</span>`;
+	face.lastElementChild.addEventListener('animationend', () => face.replaceChildren(), { once: true });
+}
 
-	const sourcesMarkup = Array.isArray(info.sources) && info.sources.length > 0
-		? info.sources
-			.map(
-				(source) =>
-					`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`
-			)
-			.join(" | ")
-		: "";
+function init() {
+	const root = document.documentElement;
+	const timer = document.querySelector('.count');
+	const status = document.querySelector('#status');
+	const quote = document.querySelector('.quote');
+	const deadline = parseDeadline(document.querySelector('#deadline')?.dateTime);
+	const cells = [...timer.children].map(cell => ({
+		text: cell.querySelector('.value'), face: cell.querySelector('[data-face]'),
+	}));
+	const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+	let timeout;
+	let renderedState;
+	root.classList.add('enhanced');
 
-	const rowsMarkup = info.timeline
-		.map(
-			(item) => `
-				<tr>
-					<td>${item.event}</td>
-					<td>${item.date}</td>
-				</tr>
-			`
-		)
-		.join("");
-
-	metadataCard.innerHTML = `
-		<h2>${info.title}</h2>
-		<p>${info.description}</p>
-		<p class="table-metadata-before-exam-meta">${info.examForecast}</p>
-		<div class="table-metadata-before-exam-table-wrapper">
-			<table class="table-metadata-before-exam-table">
-				<thead>
-					<tr>
-						<th>Etapa</th>
-						<th>Data</th>
-					</tr>
-				</thead>
-				<tbody>
-					${rowsMarkup}
-				</tbody>
-			</table>
-		</div>
-		${info.examDuration
-			? `<p class="table-metadata-before-exam-meta table-metadata-after-exam-table">${info.examDuration}</p>`
-			: ""}
-		<p class="table-metadata-before-exam-note">${info.registrationForecast}</p>
-		<p class="table-metadata-before-exam-note">
-			Isenção e inscrição na Página do Participante: <a href="${info.participantPageUrl}" target="_blank" rel="noopener noreferrer">acessar página</a>
-		</p>
-		${sourcesMarkup ? `<p class="table-metadata-before-exam-note">Fontes: ${sourcesMarkup}</p>` : ""}
-	`;
-
-	metadataCard.setAttribute("role", "link");
-	metadataCard.setAttribute("tabindex", "0");
-	metadataCard.setAttribute(
-		"aria-label",
-		"Ir para isenção e inscrição na Página do Participante do ENEM"
-	);
-
-	metadataCard.onclick = (event) => {
-		if (event.target.closest("a")) return;
-		window.open(info.participantPageUrl, "_blank", "noopener,noreferrer");
-	};
-
-	metadataCard.onkeydown = (event) => {
-		if (event.key === "Enter" || event.key === " ") {
-			event.preventDefault();
-			window.open(info.participantPageUrl, "_blank", "noopener,noreferrer");
+	function update(animate = false) {
+		clearTimeout(timeout);
+		const left = deadline - Date.now();
+		const state = !Number.isFinite(left) ? 'pending' : left > 0 ? 'active' : 'closed';
+		if (renderedState !== state) {
+			renderedState = state;
+			timer.dataset.state = state;
+			quote.textContent = state === 'active' ? quote.dataset.active : quote.dataset.rest;
+			status.textContent = state === 'active' ? '' : status.dataset[state];
 		}
-	};
-
-	metadataCard.hidden = false;
-}
-
-function countdown() {
-	const now = new Date();
-	const currentTime = now.getTime();
-	const eventTime = eventDate.getTime();
-	const remainingTime = eventTime - currentTime;
-
-	if (remainingTime <= 0) {
-		const d = "00";
-		const h = "00";
-		const m = "00";
-		const s = "00";
-
-		document.querySelector(".footer-container > p").textContent =
-			"O Enem já ocorreu! Aguarde a data do próximo.";
-
-		document.getElementById("days").textContent = d;
-		document.getElementById("days").innerText = d;
-		document.getElementById("hours").textContent = h;
-		document.getElementById("minutes").textContent = m;
-		document.getElementById("seconds").textContent = s;
-		return;
+		remaining(left).forEach((value, index) => {
+			const { text, face } = cells[index];
+			const previous = text.textContent;
+			if (animate && previous === value) return;
+			text.textContent = value;
+			face.replaceChildren();
+			if (state === 'pending') return;
+			if (root.dataset.theme === 'digital') digital(face, value, [365, 24, 60, 60][index]);
+			if (root.dataset.theme === 'flip' && animate && !reduced.matches && !timer.hidden) {
+				flip(face, previous, value);
+			}
+		});
+		if (left > 0 && !document.hidden) timeout = setTimeout(() => update(true), left % 1000 || 1000);
 	}
 
-	let s = Math.floor(remainingTime / 1000);
-	let m = Math.floor(s / 60);
-	let h = Math.floor(m / 60);
-	const d = Math.floor(h / 24);
-
-	h %= 24;
-	m %= 60;
-	s %= 60;
-
-	h = h < 10 ? `0${h}` : h;
-	m = m < 10 ? `0${m}` : m;
-	s = s < 10 ? `0${s}` : s;
-
-	document.getElementById("days").textContent = d;
-	document.getElementById("days").innerText = d;
-	document.getElementById("hours").textContent = h;
-	document.getElementById("minutes").textContent = m;
-	document.getElementById("seconds").textContent = s;
-
-	setTimeout(countdown, 1000);
+	const menus = document.querySelectorAll('.preferences details');
+	const buttons = document.querySelectorAll('[data-theme-choice]');
+	function dismiss(menu, restore = false) {
+		menu.open = false;
+		if (restore) menu.querySelector('summary').focus({ preventScroll: true });
+	}
+	function syncLinks() {
+		for (const link of document.querySelectorAll('#language-menu a')) link.hash = location.hash;
+	}
+	function select(theme) {
+		if (![...buttons].some(button => button.dataset.themeChoice === theme)) theme = 'light';
+		root.dataset.theme = theme;
+		for (const option of buttons) option.setAttribute('aria-pressed', option.dataset.themeChoice === theme);
+		update();
+	}
+	for (const menu of menus) {
+		menu.addEventListener('toggle', () => {
+			if (menu.open) {
+				syncLinks();
+				for (const other of menus) if (other !== menu) dismiss(other);
+			}
+		});
+		menu.querySelector('.close').onclick = () => dismiss(menu, true);
+		menu.addEventListener('keydown', event => {
+			if (event.key === 'Escape' && menu.open) dismiss(menu, true);
+		});
+	}
+	for (const type of ['pointerdown', 'focusin']) {
+		document.addEventListener(type, event => {
+			for (const menu of menus) if (menu.open && !menu.contains(event.target)) dismiss(menu);
+		});
+	}
+	for (const option of buttons) {
+		option.onclick = () => {
+			select(option.dataset.themeChoice);
+			try { localStorage.setItem('theme', root.dataset.theme); } catch { /* Session only. */ }
+			dismiss(option.closest('details'), true);
+		};
+	}
+	document.querySelector('#hide-clock').onchange = event => {
+		timer.hidden = event.target.checked;
+		update();
+	};
+	document.querySelector('#theme-toggle').parentElement.hidden = false;
+	window.addEventListener('hashchange', syncLinks);
+	document.addEventListener('visibilitychange', () => update());
+	reduced.addEventListener('change', () => update());
+	window.addEventListener('pageshow', event => {
+		if (event.persisted) {
+			for (const menu of menus) dismiss(menu);
+			try { select(localStorage.getItem('theme') || root.dataset.theme); } catch { /* Keep selection. */ }
+		}
+		update();
+	});
+	select(root.dataset.theme);
+	syncLinks();
 }
 
-renderTableMetadataBeforeExam(tableMetadataBeforeExam);
-countdown();
+if (typeof document !== 'undefined') init();
