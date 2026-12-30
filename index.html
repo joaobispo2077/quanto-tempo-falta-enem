@@ -1,359 +1,259 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="pt-BR" data-theme="light" data-edition-mode="estimate">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="styles.css">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Cantata+One&family=Roboto:wght@400;500&display=swap"
-		rel="stylesheet">
-	<link rel="shortcut icon" href="./assets/img/clock.png" type="image/x-icon">
-	<title>Quanto tempo falta para o ENEM? Confira a data do ENEM</title>
-	<meta name="description"
-		content="A primeira prova do ENEM 2026 será iniciada (com base no fechamento dos portões) no dia 8 de novembro de 2026 às 13h, enquanto que a prova do segundo dia será em 15 de novembro de 2026. Contagem regressiva e cronograma.">
-
-	<!-- Google tag (gtag.js) -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Quanto tempo falta para o ENEM?</title>
+	<meta name="description" content="A contagem regressiva para o ENEM 2027 usa uma estimativa extraoficial. O Inep ainda não confirmou as datas das provas.">
+	<link rel="canonical" href="https://www.quantotempofaltaenem.com/">
+	<link rel="alternate" hreflang="pt-BR" href="https://www.quantotempofaltaenem.com/">
+<link rel="alternate" hreflang="es" href="https://www.quantotempofaltaenem.com/es-419/">
+<link rel="alternate" hreflang="es-ES" href="https://www.quantotempofaltaenem.com/es-es/">
+<link rel="alternate" hreflang="en" href="https://www.quantotempofaltaenem.com/en/">
+<link rel="alternate" hreflang="fr" href="https://www.quantotempofaltaenem.com/fr/">
+<link rel="alternate" hreflang="ja" href="https://www.quantotempofaltaenem.com/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.quantotempofaltaenem.com/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.quantotempofaltaenem.com/zh-hant/">
+<link rel="alternate" hreflang="ko" href="https://www.quantotempofaltaenem.com/ko/">
+	<link rel="alternate" hreflang="x-default" href="https://www.quantotempofaltaenem.com/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Quanto tempo falta para o ENEM?">
+	<meta property="og:description" content="A contagem regressiva para o ENEM 2027 usa uma estimativa extraoficial. O Inep ainda não confirmou as datas das provas.">
+	<meta property="og:url" content="https://www.quantotempofaltaenem.com/">
+	<meta property="og:image" content="https://www.quantotempofaltaenem.com/assets/img/share.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Estudante usando o computador ao lado de uma pilha de livros">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Quanto tempo falta para o ENEM?">
+	<meta name="twitter:description" content="A contagem regressiva para o ENEM 2027 usa uma estimativa extraoficial. O Inep ainda não confirmou as datas das provas.">
+	<meta name="twitter:image" content="https://www.quantotempofaltaenem.com/assets/img/share.jpg">
+	<meta name="twitter:image:alt" content="Estudante usando o computador ao lado de uma pilha de livros">
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Quanto tempo falta para o ENEM?","url":"https://www.quantotempofaltaenem.com/","description":"A contagem regressiva para o ENEM 2027 usa uma estimativa extraoficial. O Inep ainda não confirmou as datas das provas.","inLanguage":"pt-BR","image":"https://www.quantotempofaltaenem.com/assets/img/share.jpg"}</script>
+	<link rel="icon" href="/assets/img/icon.png">
+	<script>
+		try {
+			const theme = localStorage.getItem('theme');
+			if (["light","dark","japanese","flip","digital"].includes(theme)) document.documentElement.dataset.theme = theme;
+		} catch {}
+	</script>
+	<link rel="stylesheet" href="/styles.css">
+	<script type="module" src="/countdown.js"></script>
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-DSQWTZ96Z9"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
 		function gtag() { dataLayer.push(arguments); }
 		gtag('js', new Date());
-
 		gtag('config', 'G-DSQWTZ96Z9');
-	</script>
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-JR98DB2BY2"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-	
-	  gtag('config', 'G-JR98DB2BY2');
+		gtag('config', 'G-JR98DB2BY2');
 	</script>
 </head>
-
 <body>
-
-	<main class="main">
-		<section class="countdown" title="Estudante se preparando para o ENEM">
-			<header>
-				<h1>Quanto tempo falta para o ENEM?</h1>
-				<p class="quote">Você ainda tem tempo. Use cada dia com sabedoria. 💪</p>
-			</header>
-
-			<ul class="count">
-				<li>
-					<span id="days"></span>
-					<legend>Dias</legend>
-				</li>
-				<li>
-					<span id="hours"></span>
-					<legend>Horas</legend>
-				</li>
-				<li>
-					<span id="minutes"></span>
-					<legend>Minutos</legend>
-				</li>
-				<li>
-					<span id="seconds"></span>
-					<legend>Segundos</legend>
-				</li>
-			</ul>
-
-			<footer class="footer-container">
-				<p></p>
-			</footer>
-		</section>
-
-		<section class="table-metadata-before-exam-section" id="table-metadata-before-exam" aria-live="polite">
-			<div class="table-metadata-before-exam-card" id="table-metadata-before-exam-card" hidden></div>
-		</section>
-
-		<section class="study-techniques enem-style" id="techniques">
-			<header>
-				<h2 class="title">T&eacute;cnicas de Estudo para Potencializar sua Prepara&ccedil;&atilde;o para o ENEM</h2>
-			</header>
-
-			<article class="technique">
-				<h3 id="feynman">1. T&eacute;cnica Feynman</h3>
-				<img src="/assets/img/feynman.webp"
-					alt="Estudante explicando um conceito em um quadro negro para um colega, simbolizando o m&eacute;todo Feynman de aprendizado ativo."
-					class="tech-image" />
-				<p class="caption">Explicar para alguém &eacute; a melhor forma de aprender. Na T&eacute;cnica Feynman, o
-					estudante organiza e verbaliza suas ideias para identificar falhas e refor&ccedil;ar o entendimento.</p>
-				<p class="tech-description">
-					A Técnica Feynman foi criada por Richard Feynman, físico ganhador do Nobel e conhecido por sua capacidade de
-					explicar assuntos extremamente complexos com simplicidade. A técnica baseia-se em um ciclo de aprendizado
-					ativo: o estudante deve aprender um conteúdo, explicá-lo com suas próprias palavras como se estivesse
-					ensinando a outra pessoa (especialmente alguém que não domina o tema), identificar falhas de compreensão e
-					refinar o conhecimento.
-					É considerada uma das estratégias mais eficazes de retenção e compreensão profunda, sendo usada em
-					universidades como MIT e Stanford, e adaptada para diversas áreas além da ciência, como direito, marketing e
-					educação básica.
-				</p>
-
-
-				<h4>✅ Como ela ajuda:</h4>
-				<ul>
-					<li>Fortalece a compreensão profunda.</li>
-					<li>Revela pontos fracos no seu conhecimento.</li>
-					<li>Estimula pensamento crítico e autonomia de raciocínio.</li>
-				</ul>
-
-				<h4>🤖 Como aplicar com Inteligência Artificial:</h4>
-				<ul>
-					<li>Escreva sua explicação sobre um tema e peça ao ChatGPT/Grok/Meta AI/Gemini/Deep Seek para simular um aluno
-						fazendo perguntas simples.
-					</li>
-					<li>Solicite que o ChatGPT avalie se algo importante ficou de fora.</li>
-					<li>Use o feedback da IA para reforçar os pontos que geraram dúvida ou ficaram incompletos.</li>
-				</ul>
-
-				<h4>📚 Exemplo de aplica&ccedil;&atilde;o prática nos temas do ENEM:</h4>
-				<ul>
-					<li><strong>Filosofia (Ética – Kant):</strong> Explique o imperativo categ&oacute;rico de Kant usando o dilema
-						“Mentir para proteger um amigo &eacute; moralmente correto?”. Depois, use o ChatGPT para simular um debate
-						com a vis&atilde;o utilitarista. Isso aprofunda sua argumenta&ccedil;&atilde;o e prepara para
-						quest&otilde;es interpretativas.</li>
-					<li><strong>Biologia (Ecologia):</strong> Ensine o ciclo do carbono como uma hist&oacute;ria simples. O
-						ChatGPT pode apontar partes faltantes (como combust&atilde;o), ajudando na compreens&atilde;o completa.</li>
-					<li><strong>Matem&aacute;tica (Fun&ccedil;&otilde;es do 1&ordm; grau):</strong> Use um exemplo real: “R$5
-						fixos + R$2 por adicional”. Pe&ccedil;a ao ChatGPT para verificar a l&oacute;gica e clareza da sua
-						explica&ccedil;&atilde;o.</li>
-					<li><strong>Literatura (Modernismo):</strong> Resuma as ideias centrais e use o ChatGPT para simular um aluno
-						estrangeiro fazendo perguntas, aprimorando seu entendimento cultural e hist&oacute;rico.</li>
-				</ul>
-				</br>
-				<p class="reference">
-					<strong>Referência:</strong> Richard Feynman –
-					<a href="https://fs.blog/feynman-learning-technique/" target="_blank">The Feynman Technique</a>
-				</p>
-			</article>
-
-			<article class="technique">
-				<h3>2. M&eacute;todo Pomodoro</h3>
-				<img src="/assets/img/pomodoro.webp"
-					alt="Estudante concentrada em seus estudos ao lado de um timer em formato de tomate, representando os ciclos da T&eacute;cnica Pomodoro."
-					class="tech-image" />
-				<p class="caption">O Pomodoro ensina a manter o foco em blocos curtos e produtivos. Alternando entre estudo
-					intenso e pausas conscientes, voc&ecirc; evita a fadiga e melhora sua disciplina.</p>
-
-				<p class="tech-description">
-					O Método Pomodoro foi desenvolvido na década de 1980 por Francesco Cirillo, um empreendedor italiano, que
-					usava um cronômetro de cozinha em formato de tomate (pomodoro, em italiano) para dividir seus estudos em
-					ciclos. O ciclo clássico consiste em 25 minutos de foco total seguidos por uma pausa de 5 minutos. Após quatro
-					ciclos, recomenda-se uma pausa maior.
-					Estudos mostram que o Pomodoro ajuda a combater a fadiga mental, aumentar a produtividade e reduzir
-					distrações. É amplamente utilizado por estudantes, programadores, escritores e profissionais de áreas
-					criativas. Sua popularidade explodiu com a digitalização: hoje existem dezenas de apps baseados nessa técnica.
-				</p>
-				<h4>✅ Como ela ajuda:</h4>
-				<ul>
-					<li>Melhora o foco e a produtividade.</li>
-					<li>Evita a sobrecarga cognitiva.</li>
-					<li>Ajuda na formação de hábito e disciplina.</li>
-				</ul>
-
-				<h4>🤖 Como aplicar com Inteligência Artificial:</h4>
-				<ul>
-					<li>Peça ajuda para montar um cronograma semanal com base nos seus horários.</li>
-					<li>Solicite que a IA sugira metas específicas para cada ciclo.</li>
-					<li>Após cada Pomodoro, escreva um resumo do que aprendeu e peça ao ChatGPT para revisar.</li>
-				</ul>
-
-				<h4>📚 Exemplo de aplica&ccedil;&atilde;o prática nos temas do ENEM:</h4>
-				<ul>
-					<li><strong>Biologia (Fisiologia Humana):</strong> Estude um sistema por ciclo e use a pausa para revisar com
-						o ChatGPT os conceitos mais cobrados.</li>
-					<li><strong>Matem&aacute;tica (Geometria Espacial):</strong> Estude s&oacute;lidos em ciclos distintos e use a
-						IA para propor problemas aplicados ao cotidiano.</li>
-					<li><strong>Geografia (Agr&aacute;ria):</strong> Explore temas como latif&uacute;ndio e impactos ambientais em
-						ciclos, escreva reflex&otilde;es e revise com apoio da IA.</li>
-					<li><strong>Hist&oacute;ria (Era Vargas):</strong> Estude cada fase em um ciclo e pe&ccedil;a ao ChatGPT para
-						gerar quest&otilde;es de m&uacute;ltipla escolha ao final de cada bloco.</li>
-				</ul>
-				</br>
-				<p class="reference">
-					<strong>Referência:</strong> Francesco Cirillo –
-					<a href="https://www.nytimes.com/2020/06/23/magazine/pomodoro-technique.html" target="_blank">The Pomodoro
-						Technique</a>
-				</p>
-
-			</article>
-
-			<article class="technique">
-				<h3>3. Princ&iacute;pio de Pareto (80/20)</h3>
-				<img src="/assets/img/pareto.webp"
-					alt="Jovem estudante observando uma balan&ccedil;a com livros de um lado e um trof&eacute;u do outro, simbolizando o impacto desproporcional do esfor&ccedil;o focado."
-					class="tech-image" />
-				<p class="caption">Com o Princ&iacute;pio de Pareto, voc&ecirc; aprende que estudar o que mais cai pode render
-					muito mais. Foco estrat&eacute;gico em 20% do conte&uacute;do traz at&eacute; 80% dos resultados.</p>
-				<p class="tech-description">
-					O Princípio de Pareto foi observado por Vilfredo Pareto, um economista italiano do século XIX. Ele percebeu
-					que 80% das terras da Itália estavam nas mãos de 20% da população. Com o tempo, esse conceito de distribuição
-					desigual se mostrou aplicável a diversos contextos — inclusive ao aprendizado.
-					Na prática, isso significa que uma parte pequena do conteúdo estudado (cerca de 20%) responde por grande parte
-					dos resultados em provas (cerca de 80%). Aplicado ao ENEM, por exemplo, significa priorizar conteúdos que mais
-					aparecem ou que têm maior peso. A técnica é popular em métodos de estudo estratégico, gestão do tempo e
-					planejamento de revisões.
-				</p>
-				<h4>✅ Como ela ajuda:</h4>
-				<ul>
-					<li>Economiza tempo ao focar no essencial.</li>
-					<li>Garante base sólida nos temas mais relevantes.</li>
-					<li>Evita a sensação de “estudar tudo e não saber nada”.</li>
-				</ul>
-
-				<h4>🤖 Como aplicar com Inteligência Artificial:</h4>
-				<ul>
-					<li>Peça à IA os 20% de assuntos mais cobrados de cada matéria.</li>
-					<li>Solicite exercícios apenas dentro desses tópicos.</li>
-					<li>Crie uma rotina onde 80% do tempo vai para esses temas principais e os 20% restantes para complementos.
-					</li>
-				</ul>
-
-				<h4>📚 Exemplo de aplicação prática nos temas do ENEM:</h4>
-				<ul>
-					<li><strong>Biologia (Ecologia):</strong> Concentre-se em rela&ccedil;&otilde;es ecol&oacute;gicas e ciclos.
-						Pe&ccedil;a ajuda da IA para revisar os erros mais comuns.</li>
-					<li><strong>Matem&aacute;tica (Aritm&eacute;tica):</strong> Foque em porcentagem, regra de três, raz&atilde;o
-						e
-						propor&ccedil;&atilde;o. Use o ChatGPT para contextualizar problemas.</li>
-					<li><strong>Literatura (Romantismo e Modernismo):</strong> Pe&ccedil;a compara&ccedil;&otilde;es diretas
-						&agrave; IA entre estilos e autores. Foque nos mais citados e pergunte o que mais cai.</li>
-					<li><strong>Geografia (Demografia):</strong> Estude migra&ccedil;&otilde;es, urbaniza&ccedil;&atilde;o e
-						desigualdades. Simule gr&aacute;ficos e interpreta&ccedil;&otilde;es com a ajuda do ChatGPT.</li>
-				</ul>
-				</br>
-				<p class="reference">
-					<strong>Referência:</strong> Investopedia –
-					<a href="https://www.investopedia.com/terms/p/paretoprinciple.asp" target="_blank">Pareto Principle</a>
-				</p>
-			</article>
-
-			<section class="final-note">
-				<h4>📌 Nota Final: Fontes e Responsabilidade</h4>
-				<p>Este site <strong>n&atilde;o &eacute; um canal oficial do ENEM</strong>. Todas as informa&ccedil;&otilde;es
-					aqui apresentadas foram baseadas em an&aacute;lises de edi&ccedil;&otilde;es anteriores, mas <strong>&eacute;
-						fundamental que o estudante consulte as fontes oficiais do INEP</strong>. Acesse sempre o <a
-						href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem"
-						target="_blank">site oficial do ENEM</a> para datas, editais, cronogramas e mudan&ccedil;as no exame.</p>
-				<p><strong>Recomendamos tamb&eacute;m a diversifica&ccedil;&atilde;o dos estudos.</strong> Al&eacute;m de
-					m&eacute;todos tradicionais e digitais, voc&ecirc; pode se beneficiar de materiais alternativos como os
-					<strong>guias mang&aacute;s educacionais</strong>, que explicam conte&uacute;dos densos com uma linguagem
-					visual e acess&iacute;vel, ideal para revis&atilde;o ou para aprender de forma divertida e eficaz.
-				</p>
-			</section>
-			<section class="manga-guides-section">
-				<header>
-					<h2 class="title">📖 Guias Mangás Educacionais: O Que São e Seu Impacto na Educação</h2>
-				</header>
-
-				<p class="intro">
-					Os <strong>Guias Mangás Educacionais</strong> são livros que combinam o estilo visual dos mangás japoneses com
-					conteúdos técnicos e científicos, tornando o aprendizado mais acessível e envolvente. Esses guias abordam
-					temas como matemática, biologia, física, economia e filosofia, utilizando narrativas ilustradas para facilitar
-					a compreensão de conceitos complexos.
-				</p>
-
-				<h3>📚 Como Surgiram?</h3>
-				<p>
-					A origem dos guias mangás remonta ao Japão, onde educadores e autores perceberam o potencial dos quadrinhos
-					como ferramenta de ensino. A série "Guia Mangá", por exemplo, foi criada por especialistas japoneses e
-					ilustrada por artistas de mangá, visando ensinar matérias técnicas de forma divertida e eficaz. Esses guias
-					ganharam popularidade não apenas no Japão, mas também em países como os Estados Unidos, sendo adotados por
-					universidades, escolas e bibliotecas como materiais paradidáticos.
-					<a href="https://novatec.com.br/manga.php?utm_source=joaobispo2077.com" target="_blank">Fonte: Novatec</a>
-				</p>
-
-				<h3>🌍 Impacto na Sociedade</h3>
-				<ul class="impact-list">
-					<li><strong>Estimular o interesse dos alunos</strong> por meio de narrativas visuais envolventes.</li>
-					<li><strong>Facilitar a compreensão</strong> de conteúdos complexos através de ilustrações e histórias.</li>
-					<li><strong>Promover a inclusão</strong> de diferentes estilos de aprendizagem, beneficiando alunos com
-						diversas necessidades.</li>
-					<li><strong>Incentivar a leitura</strong> entre jovens, contribuindo para o desenvolvimento do hábito de
-						leitura e pensamento crítico.</li>
-				</ul>
-				<p>
-					Além disso, estudos indicam que o uso de mangás e animês na educação pode fortalecer habilidades
-					socioemocionais e culturais dos estudantes.
-					<a href="https://nete.unilasalle.edu.br/wp-content/uploads/2024/02/Masaaki.pdf?utm_source=joaobispo2077.com"
-						target="_blank">Fonte: UNILASALLE</a>
-				</p>
-				<section class="recommended-guides">
-					<h4>📚 Guias Mangás recomendados para vestibulandos:</h4>
-					<ul>
-						<li>
-							<strong>Biologia</strong> – <a href="https://link.amazon/B01tREf4I" target="_blank">
-								Guia Mangá da Biologia Molecular
-							</a>
-						</li>
-						<li>
-							<strong>Física</strong> – <a href="https://link.amazon/B0gwantFR" target="_blank">
-								Guia Mangá da Eletricidade
-							</a>
-						</li>
-						<li>
-							<strong>Matemática</strong> – <a href="https://link.amazon/B0hEHaGfX" target="_blank">
-								Guia Mangá da Álgebra Linear
-							</a>
-						</li>
-						<li>
-							<strong>Física</strong> – <a href="https://link.amazon/B0bduBLm5" target="_blank">
-								Guia Mangá da Mecânica Clássica
-							</a>
-						</li>
-						<li>
-							<strong>Matemática</strong> – <a href="https://link.amazon/B02j1fMOV" target="_blank">
-								Guia Mangá da Estatística
-							</a>
-						</li>
-						<li>
-							<strong>Biologia</strong> – <a href="https://link.amazon/B0bGTtlOO" target="_blank">
-								Guia Mangá da Fisiologia
-							</a>
-						</li>
-						<li>
-							<strong>Física</strong> – <a href="https://link.amazon/B091B51yK" target="_blank">
-								Guia Mangá da Dinâmica dos Fluidos
-							</a>
-						</li>
-						<li>
-							<strong>Biologia</strong> – <a href="https://link.amazon/B08TzUb3F" target="_blank">
-								Guia Mangá da Bioquímica
-							</a>
-						</li>
-						<li><strong>Física</strong> – <a href="https://link.amazon/B04lHS7IU" target="_blank">
-								Guia Mangá de Circuitos Eletrônicos
-							</a>
-						</li>
-						<li><strong>Matemática</strong> – <a href="https://link.amazon/B0cXoHqVA" target="_blank">
-								Guia Mangá de Números Complexos
-							</a>
-						</li>
-						<li><strong>Diversos outros</strong> – <a href="https://link.amazon/B00NqHyoB" target="_blank">Guia Mangá
-								Diversos
-							</a>
-						</li>
-					</ul>
-				</section>
-
-				</br>
-				</br>
-				</br>
-				</br>
-				<footer class="manga-guides-footer" align="center">
-					<p>&copy; 2025 Softcube 42. Todos os direitos reservados. </p>
-				</footer>
-				.
-			</section>
-		</section>
-
-	</main>
-	<script src="./table-metadata-before-exam.js"></script>
-	<script src="./countdown.js"></script>
+<div class="preferences">
+	<details name="preferences">
+		<summary id="language-toggle" aria-label="Idioma · PT-BR · Português (Brasil)"><span class="flag" aria-hidden="true" style="--row:0"></span>PT-BR<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+		<nav class="menu" id="language-menu" aria-label="Idioma">
+			<div class="menu-heading"><strong>Idioma</strong><button type="button" class="close" aria-label="Fechar"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+			<a href="/" lang="pt-BR" hreflang="pt-BR" aria-current="page"><span class="flag" aria-hidden="true" style="--row:0"></span>Português (Brasil)</a>
+<a href="/es-419/" lang="es-419" hreflang="es-419"><span class="flag" aria-hidden="true" style="--row:1"></span>Español (Latinoamérica)</a>
+<a href="/es-es/" lang="es-ES" hreflang="es-ES"><span class="flag" aria-hidden="true" style="--row:2"></span>Español (España)</a>
+<a href="/en/" lang="en" hreflang="en"><span class="flag" aria-hidden="true" style="--row:3"></span>English</a>
+<a href="/fr/" lang="fr" hreflang="fr"><span class="flag" aria-hidden="true" style="--row:4"></span>Français</a>
+<a href="/ja/" lang="ja" hreflang="ja"><span class="flag" aria-hidden="true" style="--row:5"></span>日本語</a>
+<a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans"><span class="flag" aria-hidden="true" style="--row:6"></span>简体中文</a>
+<a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant"><span class="flag" aria-hidden="true" style="--row:7"></span>繁體中文</a>
+<a href="/ko/" lang="ko" hreflang="ko"><span class="flag" aria-hidden="true" style="--row:8"></span>한국어</a>
+		</nav>
+	</details>
+	<details name="preferences" hidden>
+		<summary id="theme-toggle" aria-label="Configurações"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4l.6 2.6 2 .9L19 4l2 3-1.4 2.2.6 1.3 2.3.5v3l-2.6.6-.9 1.7 1.4 2.2-2.5 2.4-2.3-1.5-1.3.5-.6 2.6h-3.4l-.6-2.6-1.9-.8L5.7 20.5 3.4 18l1.3-2.2-.7-1.7-2.5-.6v-3L4 10l.9-2-1.3-2.1L6 3.5 8.2 5l1.3-.5zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></summary>
+		<div class="menu" id="theme-menu">
+			<div class="menu-heading"><strong>Configurações</strong><button type="button" class="close" aria-label="Fechar"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+			<p class="eyebrow">Tema da página</p>
+			<button type="button" data-theme-choice="light" aria-pressed="true"><span class="swatch" aria-hidden="true"></span>Claro</button>
+<button type="button" data-theme-choice="dark" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Escuro</button>
+<button type="button" data-theme-choice="japanese" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Nihon</button>
+<button type="button" data-theme-choice="flip" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Mecânico</button>
+<button type="button" data-theme-choice="digital" aria-pressed="false"><span class="swatch" aria-hidden="true"></span>Digital</button>
+			<label><input type="checkbox" id="hide-clock">Ocultar contadores</label>
+		</div>
+	</details>
+</div>
+<main class="main">
+<section class="countdown" aria-labelledby="title">
+	<h1 id="title">Quanto tempo falta
+para o ENEM?</h1>
+	<div role="timer" aria-label="Quanto tempo falta para o ENEM?" aria-live="off" aria-describedby="status">
+		<ul class="count" data-state="pending">
+			<li>
+				<div class="display"><span class="value" id="days">--</span><span data-face aria-hidden="true"></span></div>
+				<span class="unit">Dias</span>
+			</li>
+<li>
+				<div class="display"><span class="value" id="hours">--</span><span data-face aria-hidden="true"></span></div>
+				<span class="unit">Horas</span>
+			</li>
+<li>
+				<div class="display"><span class="value" id="minutes">--</span><span data-face aria-hidden="true"></span></div>
+				<span class="unit">Minutos</span>
+			</li>
+<li>
+				<div class="display"><span class="value" id="seconds">--</span><span data-face aria-hidden="true"></span></div>
+				<span class="unit">Segundos</span>
+			</li>
+		</ul>
+	</div>
+	<div class="footer-container">
+		<span class="estimate-badge"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-6.36 2.64M12 7v5l3 2M8 2v4H4"/></svg>Estimativa</span>
+		<time id="deadline" datetime="2027-11-07T13:00:00-03:00"><strong><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v13q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M7 2v6m10-6v6M2 11h20M7 16h2m4 0h3"/></svg>1º dia &nbsp;·&nbsp; 7 de novembro de 2027</strong>
+			</time>
+		<p id="status" role="status" data-closed="Os portões do 1º dia já fecharam. Aguardando o Inep divulgar a próxima data." data-pending="Aguardando o Inep divulgar a próxima data." data-estimate="Essa é uma estimativa. O Inep ainda não divulgou as datas oficiais do ENEM 2027.">Essa é uma estimativa. O Inep ainda não divulgou as datas oficiais do ENEM 2027.</p>
+		<p class="quote" data-active="Você ainda tem tempo.
+Use cada dia com sabedoria. 💪" data-rest="Respire. Um dia de cada vez. 💪">Você ainda tem tempo.
+Use cada dia com sabedoria. 💪</p>
+	</div>
+</section>
+<section id="table-metadata-before-exam" class="schedule wrap">
+	<p class="eyebrow">Datas e horários</p>
+	<h2 id="schedule-heading">Cronograma do ENEM 2027</h2>
+	<p class="intro"><strong>Essa é uma estimativa. O Inep ainda não divulgou as datas oficiais do ENEM 2027.</strong> A previsão considera os dois primeiros domingos de novembro, dias 7 e 14. Confira as datas e os horários no edital quando ele sair.</p>
+	<div class="exam-days">
+		<div><span class="eyebrow">1º dia · A confirmar</span><time datetime="2027-11-07">7 de novembro</time></div>
+<div><span class="eyebrow">2º dia · A confirmar</span><time datetime="2027-11-14">14 de novembro</time></div>
+	</div>
+	<table aria-labelledby="schedule-heading"><tbody>
+		<tr><th scope="row">A confirmar</th><td>Pedido de isenção da taxa e justificativa de ausência</td></tr>
+<tr><th scope="row">A confirmar</th><td>Resultado da isenção</td></tr>
+<tr><th scope="row">A confirmar</th><td>Recursos da isenção</td></tr>
+<tr><th scope="row">A confirmar</th><td>Inscrições</td></tr>
+<tr><th scope="row"><time datetime="2027-11-07">7 de novembro</time><small>A confirmar</small></th><td>1º dia · Redação, Linguagens e Ciências Humanas</td></tr>
+<tr><th scope="row"><time datetime="2027-11-14">14 de novembro</time><small>A confirmar</small></th><td>2º dia · Matemática e Ciências da Natureza</td></tr>
+	</tbody></table>
+	<p>Datas e horários a confirmar pelo Inep.</p>
+	<a class="primary" href="https://enem.inep.gov.br/participante/" target="_blank" rel="noopener">Página do Participante<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+	<p class="eyebrow">Fontes das datas</p>
+	<a class="source" href="https://www.educamaisbrasil.com.br/enem/isencao" target="_blank" rel="noopener" lang="pt-BR">Educa Mais Brasil<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+	<a class="source" href="https://g1.globo.com/educacao/enem/" target="_blank" rel="noopener" lang="pt-BR">G1<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+	<a class="source" href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem" target="_blank" rel="noopener">INEP · Página oficial do ENEM<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+</section>
+<section class="study-techniques" id="techniques">
+	<div class="tinted"><div class="wrap">
+		<p class="eyebrow">Preparação</p>
+		<h2>Técnicas de estudo</h2>
+		<p class="intro">Escolha uma técnica para ver como aplicá-la nas questões do ENEM.</p>
+		<div class="cards"><a href="#feynman" class="card">
+			<picture><source media="(max-width: 599px)" srcset="/assets/img/feynman-480.webp"><img class="tech-image" src="/assets/img/feynman-720.webp" width="720" height="720" alt="" loading="lazy" decoding="async"></picture><span class="eyebrow">Técnica 01</span>
+			<strong>Feynman</strong><span class="action">Ver exemplos<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a href="#pomodoro" class="card">
+			<picture><source media="(max-width: 599px)" srcset="/assets/img/pomodoro-480.webp"><img class="tech-image" src="/assets/img/pomodoro-720.webp" width="720" height="720" alt="" loading="lazy" decoding="async"></picture><span class="eyebrow">Técnica 02</span>
+			<strong>Pomodoro</strong><span class="action">Ver exemplos<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a href="#pareto" class="card">
+			<picture><source media="(max-width: 599px)" srcset="/assets/img/pareto-480.webp"><img class="tech-image" src="/assets/img/pareto-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></picture><span class="eyebrow">Técnica 03</span>
+			<strong>Pareto</strong><span class="action">Ver exemplos<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div>
+	</div></div>
+	<article id="feynman" class="technique wrap">
+		<p class="eyebrow">Técnicas de estudo &nbsp; / &nbsp; 01 / 03</p>
+		<h3>Técnica Feynman</h3>
+		<div class="explanation"><figure><picture><source media="(max-width: 599px)" srcset="/assets/img/feynman-480.webp"><img class="tech-image" src="/assets/img/feynman-720.webp" width="720" height="720" alt="Um estudante explica a uma colega um diagrama desenhado no quadro." loading="lazy" decoding="async"></picture><figcaption class="caption">Explicar um assunto com as suas palavras ajuda a perceber o que ainda precisa de revisão.</figcaption></figure>
+			<p>O físico Richard Feynman, ganhador do Prêmio Nobel, era conhecido por explicar ideias complexas de um jeito simples. Para experimentar a técnica inspirada nele, escolha um assunto, feche o caderno e tente ensiná-lo a alguém que nunca o estudou. Sempre que travar ou usar um termo que não sabe definir, anote a dúvida. Volte ao material, confira esse ponto e tente explicar tudo de novo com um exemplo do dia a dia. Você pode fazer isso em voz alta ou por escrito, mesmo quando estiver estudando sem companhia.</p></div>
+		<div class="tips">
+			<div><h4>Como a técnica ajuda</h4><ul><li>Ajuda a entender as relações entre as ideias.</li>
+<li>Revela lacunas no que você aprendeu.</li>
+<li>Estimula o pensamento crítico e a autonomia.</li></ul></div>
+			<div><h4>Como usar a IA</h4><ul><li>Envie sua explicação ao ChatGPT, Grok, Meta AI, Gemini ou DeepSeek e peça que faça perguntas como um aluno iniciante.</li>
+<li>Pergunte se faltou alguma etapa do raciocínio.</li>
+<li>Confira as sugestões no material de estudo e reescreva os trechos que geraram dúvidas.</li></ul></div>
+		</div>
+		<h4 class="eyebrow">Exemplos no ENEM</h4>
+		<p class="example"><strong>Filosofia (Ética – Kant)</strong>“Mentir para proteger um amigo é moralmente correto?” Explique o imperativo categórico de Kant a partir desse dilema. Peça ao ChatGPT que defenda a visão utilitarista e compare os argumentos.</p>
+<p class="example"><strong>Biologia (Ecologia)</strong>Conte a viagem de um átomo de carbono pela natureza. Peça à IA que identifique etapas do ciclo que ficaram de fora, como a combustão.</p>
+<p class="example"><strong>Matemática (Funções do 1º grau)</strong>Uma entrega custa R$ 5 mais R$ 2 por quilômetro. Explique como o preço varia com a distância e peça à IA que confira a lógica da explicação.</p>
+<p class="example"><strong>Literatura (Modernismo)</strong>Resuma as ideias do Modernismo brasileiro. Peça à IA que faça perguntas como um estudante estrangeiro que quer entender o contexto histórico e cultural.</p>
+		<div class="references"><p class="eyebrow">Referência</p>
+			<a class="source" href="https://fs.blog/feynman-learning-technique/" target="_blank" rel="noopener" lang="en">Richard Feynman — The Feynman Technique<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+			<a class="back" href="#techniques">Voltar às técnicas<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+	</article>
+<article id="pomodoro" class="technique wrap">
+		<p class="eyebrow">Técnicas de estudo &nbsp; / &nbsp; 02 / 03</p>
+		<h3>Método Pomodoro</h3>
+		<div class="explanation"><figure><picture><source media="(max-width: 599px)" srcset="/assets/img/pomodoro-480.webp"><img class="tech-image" src="/assets/img/pomodoro-720.webp" width="720" height="720" alt="Uma estudante escreve no caderno ao lado de um cronômetro em forma de tomate." loading="lazy" decoding="async"></picture><figcaption class="caption">Alterne períodos curtos de concentração com pausas para descansar.</figcaption></figure>
+			<p>Na década de 1980, o italiano Francesco Cirillo usou um cronômetro de cozinha em forma de tomate para organizar os estudos. Daí veio o nome Pomodoro, que significa tomate em italiano. Para começar, escolha uma tarefa concreta, como resolver três questões de geometria. Marque 25 minutos e se dedique a ela. Quando o alarme tocar, anote onde parou e descanse por 5 minutos. Depois de quatro ciclos, faça uma pausa maior. Um relógio ou o temporizador do celular já serve para testar esse ritmo e ajustar os blocos à sua rotina.</p></div>
+		<div class="tips">
+			<div><h4>Como a técnica ajuda</h4><ul><li>Ajuda a manter o foco em uma tarefa de cada vez.</li>
+<li>Reserva tempo para descansar antes que o cansaço se acumule.</li>
+<li>Facilita a criação de uma rotina de estudo.</li></ul></div>
+			<div><h4>Como usar a IA</h4><ul><li>Informe seus horários livres e peça à IA um cronograma semanal com intervalos.</li>
+<li>Peça uma meta específica que caiba em cada bloco de 25 minutos.</li>
+<li>Ao fim do bloco, resuma o que aprendeu. Depois da pausa, peça ao ChatGPT que revise o resumo.</li></ul></div>
+		</div>
+		<h4 class="eyebrow">Exemplos no ENEM</h4>
+		<p class="example"><strong>Biologia (Fisiologia humana)</strong>Estude um sistema do corpo por ciclo. Na volta da pausa, peça ao ChatGPT perguntas sobre as funções dos órgãos que você acabou de estudar.</p>
+<p class="example"><strong>Matemática (Geometria espacial)</strong>Dedique um ciclo a cada sólido. Peça à IA um problema do cotidiano, como calcular o volume de uma caixa-d’água cilíndrica.</p>
+<p class="example"><strong>Geografia (Geografia agrária)</strong>Estude o latifúndio em um bloco e os impactos ambientais do uso da terra no seguinte. Escreva um parágrafo ligando os temas e peça à IA que revise o argumento.</p>
+<p class="example"><strong>História (Era Vargas)</strong>Reserve um ciclo para cada fase da Era Vargas. Ao final de cada bloco, peça ao ChatGPT questões de múltipla escolha e explique por que escolheu cada resposta.</p>
+		<div class="references"><p class="eyebrow">Referência</p>
+			<a class="source" href="https://www.nytimes.com/2020/06/23/magazine/pomodoro-technique.html" target="_blank" rel="noopener" lang="en">The New York Times — The Pomodoro Technique<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+			<a class="back" href="#techniques">Voltar às técnicas<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+	</article>
+<article id="pareto" class="technique wrap">
+		<p class="eyebrow">Técnicas de estudo &nbsp; / &nbsp; 03 / 03</p>
+		<h3>Princípio de Pareto (80/20)</h3>
+		<div class="explanation"><figure><picture><source media="(max-width: 599px)" srcset="/assets/img/pareto-480.webp"><img class="tech-image" src="/assets/img/pareto-720.webp" width="720" height="480" alt="Um estudante observa uma balança com livros ao lado de 20% e um troféu ao lado de 80%." loading="lazy" decoding="async"></picture><figcaption class="caption">Use a ideia de 80/20 para decidir o que revisar primeiro. As proporções variam de uma pessoa para outra.</figcaption></figure>
+			<p>No século XIX, o economista italiano Vilfredo Pareto observou que grande parte das terras da Itália pertencia a uma parcela pequena da população. A ideia de que poucos fatores podem explicar boa parte de um resultado ficou conhecida como princípio de Pareto. Para aplicar essa ideia ao ENEM, separe os erros dos últimos simulados por assunto e veja quais se repetem. Comece a revisão por esses pontos e reserve tempo para as outras matérias. A proporção 80/20 é uma referência para organizar o estudo e não prevê a sua nota nem os temas da próxima prova.</p></div>
+		<div class="tips">
+			<div><h4>Como a técnica ajuda</h4><ul><li>Ajuda a escolher por onde começar a revisão.</li>
+<li>Dá atenção às dificuldades que afetam várias questões.</li>
+<li>Permite acompanhar o progresso entre simulados.</li></ul></div>
+			<div><h4>Como usar a IA</h4><ul><li>Peça à IA que agrupe por assunto as questões que você errou em provas anteriores.</li>
+<li>Confira as respostas das questões originais no gabarito oficial. Peça exercícios sobre os erros mais frequentes.</li>
+<li>Peça um plano que dê mais tempo a essas dificuldades e inclua revisões dos outros temas. Ajuste após o próximo simulado.</li></ul></div>
+		</div>
+		<h4 class="eyebrow">Exemplos no ENEM</h4>
+		<p class="example"><strong>Biologia (Ecologia)</strong>Revise relações ecológicas e ciclos da natureza. Mostre à IA suas respostas e peça que identifique o que você confundiu mais de uma vez.</p>
+<p class="example"><strong>Matemática (Aritmética)</strong>Separe os erros de porcentagem, regra de três, razão e proporção. Peça ao ChatGPT problemas de compras e descontos sobre o ponto mais difícil.</p>
+<p class="example"><strong>Literatura (Romantismo e Modernismo)</strong>Escolha trechos de provas anteriores. Peça à IA que compare os autores e os estilos dos dois movimentos e confira as diferenças nos textos.</p>
+<p class="example"><strong>Geografia (Demografia)</strong>Use gráficos de migração, urbanização e desigualdade. Peça ao ChatGPT perguntas de interpretação e justifique as respostas com os dados.</p>
+		<div class="references"><p class="eyebrow">Referência</p>
+			<a class="source" href="https://www.investopedia.com/terms/p/paretoprinciple.asp" target="_blank" rel="noopener" lang="en">Investopedia — Pareto Principle<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+			<a class="back" href="#techniques">Voltar às técnicas<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+	</article>
+	<div class="tinted"><aside class="final-note wrap"><h3>Fontes e responsabilidade</h3><p>Este site não é um canal oficial do ENEM. Os exemplos de estudo se baseiam em edições anteriores. Consulte o INEP para confirmar datas, editais, cronogramas e mudanças na prova.</p><p>Combine provas anteriores e materiais de aula com outras formas de revisão. Os Guias Mangá indicados aqui estão em português e usam histórias ilustradas para explicar conceitos de ciência e matemática.</p></aside></div>
+</section>
+<section class="manga-guides wrap" id="guides">
+	<p class="eyebrow"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1ZM12 5v16"/></svg> Biblioteca</p>
+	<h2>Guias Mangá</h2><p class="intro">Revise com histórias em quadrinhos.</p>
+	<div class="subjects"><a href="#biology">Biologia<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+<a href="#physics">Física<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+<a href="#math">Matemática<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+	<section class="shelf" id="biology">
+		<h3>Biologia</h3><div class="cards"><a class="book card" href="https://link.amazon/B01tREf4I" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/biologia-molecular.webp" alt=""></span><strong>Biologia molecular</strong><span>DNA, genes e proteínas</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a class="book card" href="https://link.amazon/B0bGTtlOO" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/fisiologia.webp" alt=""></span><strong>Fisiologia</strong><span>Órgãos e sistemas do corpo</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a class="book card" href="https://link.amazon/B08TzUb3F" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/bioquimica.webp" alt=""></span><strong>Bioquímica</strong><span>Enzimas e metabolismo</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div>
+		<a class="back" href="#guides">Voltar às matérias<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+	</section>
+<section class="shelf" id="physics">
+		<h3>Física</h3><div class="cards"><a class="book card" href="https://link.amazon/B0gwantFR" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/eletricidade.webp" alt=""></span><strong>Eletricidade</strong><span>Tensão, corrente e resistência</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a class="book card" href="https://link.amazon/B0bduBLm5" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/fisica-mecanica-classica.webp" alt=""></span><strong>Mecânica clássica</strong><span>Força e movimento</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a class="book card" href="https://link.amazon/B091B51yK" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/dinamica-fluidos.webp" alt=""></span><strong>Dinâmica dos fluidos</strong><span>Pressão e escoamento</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a class="book card" href="https://link.amazon/B04lHS7IU" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/circuitos-eletronicos.webp" alt=""></span><strong>Circuitos eletrônicos</strong><span>Corrente e transistores</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div>
+		<a class="back" href="#guides">Voltar às matérias<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+	</section>
+<section class="shelf" id="math">
+		<h3>Matemática</h3><div class="cards"><a class="book card" href="https://link.amazon/B0hEHaGfX" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/algebra-linear.webp" alt=""></span><strong>Álgebra linear</strong><span>Vetores e matrizes</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a class="book card" href="https://link.amazon/B02j1fMOV" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/estatistica.webp" alt=""></span><strong>Estatística</strong><span>Gráficos, média e dispersão</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+<a class="book card" href="https://link.amazon/B0cXoHqVA" target="_blank" rel="sponsored noopener"><span class="cover"><img loading="lazy" decoding="async" width="128" height="168" src="/assets/img/books/numeros-complexos.webp" alt=""></span><strong>Números complexos</strong><span>Partes real e imaginária</span><span class="action">Buscar na Amazon<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></div>
+		<a class="back" href="#guides">Voltar às matérias<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+	</section>
+	<a class="primary" href="https://link.amazon/B00NqHyoB" target="_blank" rel="sponsored noopener">Buscar mais guias<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+	<div class="background-info">
+		<h3>Como surgiram?</h3><p>A coleção nasceu no Japão, onde especialistas e artistas de mangá se uniram para ensinar ciência e matemática por meio de histórias em quadrinhos. Os guias chegaram a escolas e bibliotecas de outros países, como os Estados Unidos. No Brasil, a Novatec publica a coleção em português. Para estudar, escolha uma cena, explique o conceito com suas palavras e resolva uma questão sobre ele.</p><a class="source" href="https://novatec.com.br/manga.php?utm_source=joaobispo2077.com" target="_blank" rel="noopener" lang="pt-BR">Novatec<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+		<h3>Impacto na sociedade</h3><ul><li>As histórias despertam a curiosidade por assuntos novos.</li>
+<li>Os desenhos ajudam a visualizar processos difíceis de descrever só com palavras.</li>
+<li>A combinação de texto e imagem oferece outros caminhos para entender o conteúdo.</li>
+<li>Conversar sobre as escolhas dos personagens pode estimular a leitura, o pensamento crítico e o contato com outras culturas.</li></ul><a class="source" href="https://nete.unilasalle.edu.br/wp-content/uploads/2024/02/Masaaki.pdf?utm_source=joaobispo2077.com" target="_blank" rel="noopener" lang="pt-BR">Unilasalle · PDF<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+	</div>
+</section>
+<footer class="tinted">© 2020–2027 Softcube 42. Todos os direitos reservados.</footer>
+</main>
 </body>
-
 </html>

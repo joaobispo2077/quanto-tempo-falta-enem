@@ -1,0 +1,83 @@
+{
+	"pt-BR": {
+		"badge": "Estimativa",
+		"notice": "Essa é uma estimativa. O Inep ainda não divulgou as datas oficiais do ENEM 2027.",
+		"tentative": "A confirmar",
+		"rationale": "A previsão considera os dois primeiros domingos de novembro, dias 7 e 14. Confira as datas e os horários no edital quando ele sair.",
+		"scheduleInfo": "Datas e horários a confirmar pelo Inep.",
+		"description": "A contagem regressiva para o ENEM 2027 usa uma estimativa extraoficial. O Inep ainda não confirmou as datas das provas.",
+		"day1Preview": "1º dia · 7 de novembro de 2027"
+	},
+	"es-419": {
+		"badge": "Estimación",
+		"notice": "Esta es una estimación. El Inep aún no ha publicado las fechas oficiales del ENEM 2027.",
+		"tentative": "Por confirmar",
+		"rationale": "Los exámenes podrían realizarse los domingos 7 y 14 de noviembre de 2027. La convocatoria oficial confirmará las fechas y los horarios.",
+		"scheduleInfo": "El Inep aún debe confirmar las fechas y los horarios.",
+		"description": "La cuenta regresiva para el ENEM 2027 se basa en una estimación no oficial. El Inep aún no ha confirmado las fechas de los exámenes.",
+		"day1Preview": "Día 1 · 7 de noviembre de 2027"
+	},
+	"es-ES": {
+		"badge": "Estimación",
+		"notice": "Esta es una estimación. El Inep aún no ha publicado las fechas oficiales del ENEM 2027.",
+		"tentative": "Por confirmar",
+		"rationale": "Las pruebas podrían celebrarse los domingos 7 y 14 de noviembre de 2027. La convocatoria oficial confirmará las fechas y los horarios.",
+		"scheduleInfo": "Fechas y horarios pendientes de confirmación por parte del Inep.",
+		"description": "La cuenta atrás para el ENEM 2027 se basa en una estimación no oficial. El Inep aún no ha confirmado las fechas de las pruebas.",
+		"day1Preview": "Día 1 · 7 de noviembre de 2027"
+	},
+	"en": {
+		"badge": "Estimate",
+		"notice": "This is an estimate. Inep has not yet announced the official ENEM 2027 dates.",
+		"tentative": "To be confirmed",
+		"rationale": "The exams could take place on two Sundays, 7 and 14 November 2027. The official notice will confirm the dates and times.",
+		"scheduleInfo": "Inep has yet to confirm the dates and times.",
+		"description": "The ENEM 2027 countdown uses an unofficial estimate. Inep has not yet confirmed the exam dates.",
+		"day1Preview": "Day 1 · 7 November 2027"
+	},
+	"fr": {
+		"badge": "Estimation",
+		"notice": "Il s’agit d’une estimation. L’Inep n’a pas encore publié les dates officielles de l’ENEM 2027.",
+		"tentative": "À confirmer",
+		"rationale": "Les épreuves pourraient avoir lieu les dimanches 7 et 14 novembre 2027. L’avis officiel précisera les dates et les horaires.",
+		"scheduleInfo": "L’Inep doit encore confirmer les dates et les horaires.",
+		"description": "Le compte à rebours de l’ENEM 2027 repose sur une estimation non officielle. L’Inep n’a pas encore confirmé les dates des épreuves.",
+		"day1Preview": "Jour 1 · 7 novembre 2027"
+	},
+	"ja": {
+		"badge": "予想",
+		"notice": "日程はあくまで予想です。InepはENEM 2027の正式な試験日程をまだ発表していません。",
+		"tentative": "未定",
+		"rationale": "試験日は2027年11月7日（日）と14日（日）と予想しています。正式な試験日と時間は実施要項でご確認ください。",
+		"scheduleInfo": "日程と時間はInepの発表をお待ちください。",
+		"description": "ENEM 2027のカウントダウンは非公式の予想に基づいています。Inepは正式な試験日をまだ発表していません。",
+		"day1Preview": "1日目 · 2027年11月7日"
+	},
+	"zh-Hans": {
+		"badge": "预估",
+		"notice": "考试日期仅为预估。Inep 尚未公布 ENEM 2027 的正式考试日期。",
+		"tentative": "待确认",
+		"rationale": "考试可能安排在2027年11月7日和14日这两个星期日。具体日期和时间以正式公告为准。",
+		"scheduleInfo": "日期和时间有待 Inep 确认。",
+		"description": "ENEM 2027 倒计时采用非官方预估日期。Inep 尚未公布正式考试日期。",
+		"day1Preview": "第1天 · 2027年11月7日"
+	},
+	"zh-Hant": {
+		"badge": "預估",
+		"notice": "考試日期僅為預估。Inep 尚未公布 ENEM 2027 的正式考試日期。",
+		"tentative": "待確認",
+		"rationale": "考試可能安排在2027年11月7日和14日這兩個星期日。實際日期與時間以正式公告為準。",
+		"scheduleInfo": "日期與時間有待 Inep 確認。",
+		"description": "ENEM 2027 倒數計時採用非官方預估日期。Inep 尚未公布正式考試日期。",
+		"day1Preview": "第1天 · 2027年11月7日"
+	},
+	"ko": {
+		"badge": "예상",
+		"notice": "예상 일정입니다. Inep는 아직 ENEM 2027 공식 시험 일정을 발표하지 않았습니다.",
+		"tentative": "미정",
+		"rationale": "시험은 2027년 11월 7일(일)과 14일(일)에 치러질 수 있습니다. 정확한 날짜와 시간은 공식 공고에서 확인하세요.",
+		"scheduleInfo": "날짜와 시간은 Inep의 공식 발표를 기다려 주세요.",
+		"description": "ENEM 2027 카운트다운은 비공식 예상 일정을 기준으로 합니다. Inep는 아직 공식 시험 날짜를 발표하지 않았습니다.",
+		"day1Preview": "1일 차 · 2027년 11월 7일"
+	}
+}

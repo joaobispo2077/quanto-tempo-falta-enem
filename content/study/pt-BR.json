@@ -1,0 +1,186 @@
+{
+	"preparation": "Preparação",
+	"title": "Técnicas de estudo",
+	"intro": "Escolha uma técnica para ver como aplicá-la nas questões do ENEM.",
+	"technique": "Técnica",
+	"view": "Ver exemplos",
+	"benefits": "Como a técnica ajuda",
+	"ai": "Como usar a IA",
+	"examples": "Exemplos no ENEM",
+	"reference": "Referência",
+	"back": "Voltar às técnicas",
+	"methods": [
+		{
+			"name": "Feynman",
+			"title": "Técnica Feynman",
+			"alt": "Um estudante explica a uma colega um diagrama desenhado no quadro.",
+			"caption": "Explicar um assunto com as suas palavras ajuda a perceber o que ainda precisa de revisão.",
+			"description": "O físico Richard Feynman, ganhador do Prêmio Nobel, era conhecido por explicar ideias complexas de um jeito simples. Para experimentar a técnica inspirada nele, escolha um assunto, feche o caderno e tente ensiná-lo a alguém que nunca o estudou. Sempre que travar ou usar um termo que não sabe definir, anote a dúvida. Volte ao material, confira esse ponto e tente explicar tudo de novo com um exemplo do dia a dia. Você pode fazer isso em voz alta ou por escrito, mesmo quando estiver estudando sem companhia.",
+			"benefits": [
+				"Ajuda a entender as relações entre as ideias.",
+				"Revela lacunas no que você aprendeu.",
+				"Estimula o pensamento crítico e a autonomia."
+			],
+			"ai": [
+				"Envie sua explicação ao ChatGPT, Grok, Meta AI, Gemini ou DeepSeek e peça que faça perguntas como um aluno iniciante.",
+				"Pergunte se faltou alguma etapa do raciocínio.",
+				"Confira as sugestões no material de estudo e reescreva os trechos que geraram dúvidas."
+			],
+			"examples": [
+				[
+					"Filosofia (Ética – Kant)",
+					"“Mentir para proteger um amigo é moralmente correto?” Explique o imperativo categórico de Kant a partir desse dilema. Peça ao ChatGPT que defenda a visão utilitarista e compare os argumentos."
+				],
+				[
+					"Biologia (Ecologia)",
+					"Conte a viagem de um átomo de carbono pela natureza. Peça à IA que identifique etapas do ciclo que ficaram de fora, como a combustão."
+				],
+				[
+					"Matemática (Funções do 1º grau)",
+					"Uma entrega custa R$ 5 mais R$ 2 por quilômetro. Explique como o preço varia com a distância e peça à IA que confira a lógica da explicação."
+				],
+				[
+					"Literatura (Modernismo)",
+					"Resuma as ideias do Modernismo brasileiro. Peça à IA que faça perguntas como um estudante estrangeiro que quer entender o contexto histórico e cultural."
+				]
+			]
+		},
+		{
+			"name": "Pomodoro",
+			"title": "Método Pomodoro",
+			"alt": "Uma estudante escreve no caderno ao lado de um cronômetro em forma de tomate.",
+			"caption": "Alterne períodos curtos de concentração com pausas para descansar.",
+			"description": "Na década de 1980, o italiano Francesco Cirillo usou um cronômetro de cozinha em forma de tomate para organizar os estudos. Daí veio o nome Pomodoro, que significa tomate em italiano. Para começar, escolha uma tarefa concreta, como resolver três questões de geometria. Marque 25 minutos e se dedique a ela. Quando o alarme tocar, anote onde parou e descanse por 5 minutos. Depois de quatro ciclos, faça uma pausa maior. Um relógio ou o temporizador do celular já serve para testar esse ritmo e ajustar os blocos à sua rotina.",
+			"benefits": [
+				"Ajuda a manter o foco em uma tarefa de cada vez.",
+				"Reserva tempo para descansar antes que o cansaço se acumule.",
+				"Facilita a criação de uma rotina de estudo."
+			],
+			"ai": [
+				"Informe seus horários livres e peça à IA um cronograma semanal com intervalos.",
+				"Peça uma meta específica que caiba em cada bloco de 25 minutos.",
+				"Ao fim do bloco, resuma o que aprendeu. Depois da pausa, peça ao ChatGPT que revise o resumo."
+			],
+			"examples": [
+				[
+					"Biologia (Fisiologia humana)",
+					"Estude um sistema do corpo por ciclo. Na volta da pausa, peça ao ChatGPT perguntas sobre as funções dos órgãos que você acabou de estudar."
+				],
+				[
+					"Matemática (Geometria espacial)",
+					"Dedique um ciclo a cada sólido. Peça à IA um problema do cotidiano, como calcular o volume de uma caixa-d’água cilíndrica."
+				],
+				[
+					"Geografia (Geografia agrária)",
+					"Estude o latifúndio em um bloco e os impactos ambientais do uso da terra no seguinte. Escreva um parágrafo ligando os temas e peça à IA que revise o argumento."
+				],
+				[
+					"História (Era Vargas)",
+					"Reserve um ciclo para cada fase da Era Vargas. Ao final de cada bloco, peça ao ChatGPT questões de múltipla escolha e explique por que escolheu cada resposta."
+				]
+			]
+		},
+		{
+			"name": "Pareto",
+			"title": "Princípio de Pareto (80/20)",
+			"alt": "Um estudante observa uma balança com livros ao lado de 20% e um troféu ao lado de 80%.",
+			"caption": "Use a ideia de 80/20 para decidir o que revisar primeiro. As proporções variam de uma pessoa para outra.",
+			"description": "No século XIX, o economista italiano Vilfredo Pareto observou que grande parte das terras da Itália pertencia a uma parcela pequena da população. A ideia de que poucos fatores podem explicar boa parte de um resultado ficou conhecida como princípio de Pareto. Para aplicar essa ideia ao ENEM, separe os erros dos últimos simulados por assunto e veja quais se repetem. Comece a revisão por esses pontos e reserve tempo para as outras matérias. A proporção 80/20 é uma referência para organizar o estudo e não prevê a sua nota nem os temas da próxima prova.",
+			"benefits": [
+				"Ajuda a escolher por onde começar a revisão.",
+				"Dá atenção às dificuldades que afetam várias questões.",
+				"Permite acompanhar o progresso entre simulados."
+			],
+			"ai": [
+				"Peça à IA que agrupe por assunto as questões que você errou em provas anteriores.",
+				"Confira as respostas das questões originais no gabarito oficial. Peça exercícios sobre os erros mais frequentes.",
+				"Peça um plano que dê mais tempo a essas dificuldades e inclua revisões dos outros temas. Ajuste após o próximo simulado."
+			],
+			"examples": [
+				[
+					"Biologia (Ecologia)",
+					"Revise relações ecológicas e ciclos da natureza. Mostre à IA suas respostas e peça que identifique o que você confundiu mais de uma vez."
+				],
+				[
+					"Matemática (Aritmética)",
+					"Separe os erros de porcentagem, regra de três, razão e proporção. Peça ao ChatGPT problemas de compras e descontos sobre o ponto mais difícil."
+				],
+				[
+					"Literatura (Romantismo e Modernismo)",
+					"Escolha trechos de provas anteriores. Peça à IA que compare os autores e os estilos dos dois movimentos e confira as diferenças nos textos."
+				],
+				[
+					"Geografia (Demografia)",
+					"Use gráficos de migração, urbanização e desigualdade. Peça ao ChatGPT perguntas de interpretação e justifique as respostas com os dados."
+				]
+			]
+		}
+	],
+	"notes": "Fontes e responsabilidade",
+	"disclaimer": "Este site não é um canal oficial do ENEM. Os exemplos de estudo se baseiam em edições anteriores. Consulte o INEP para confirmar datas, editais, cronogramas e mudanças na prova.",
+	"materials": "Combine provas anteriores e materiais de aula com outras formas de revisão. Os Guias Mangá indicados aqui estão em português e usam histórias ilustradas para explicar conceitos de ciência e matemática.",
+	"official": "INEP · Página oficial do ENEM",
+	"library": "Biblioteca",
+	"guides": "Guias Mangá",
+	"guidesIntro": "Revise com histórias em quadrinhos.",
+	"subjects": [
+		"Biologia",
+		"Física",
+		"Matemática"
+	],
+	"search": "Buscar na Amazon",
+	"more": "Buscar mais guias",
+	"backSubjects": "Voltar às matérias",
+	"books": [
+		[
+			"Biologia molecular",
+			"DNA, genes e proteínas"
+		],
+		[
+			"Eletricidade",
+			"Tensão, corrente e resistência"
+		],
+		[
+			"Álgebra linear",
+			"Vetores e matrizes"
+		],
+		[
+			"Mecânica clássica",
+			"Força e movimento"
+		],
+		[
+			"Estatística",
+			"Gráficos, média e dispersão"
+		],
+		[
+			"Fisiologia",
+			"Órgãos e sistemas do corpo"
+		],
+		[
+			"Dinâmica dos fluidos",
+			"Pressão e escoamento"
+		],
+		[
+			"Bioquímica",
+			"Enzimas e metabolismo"
+		],
+		[
+			"Circuitos eletrônicos",
+			"Corrente e transistores"
+		],
+		[
+			"Números complexos",
+			"Partes real e imaginária"
+		]
+	],
+	"origin": "Como surgiram?",
+	"originText": "A coleção nasceu no Japão, onde especialistas e artistas de mangá se uniram para ensinar ciência e matemática por meio de histórias em quadrinhos. Os guias chegaram a escolas e bibliotecas de outros países, como os Estados Unidos. No Brasil, a Novatec publica a coleção em português. Para estudar, escolha uma cena, explique o conceito com suas palavras e resolva uma questão sobre ele.",
+	"impact": "Impacto na sociedade",
+	"impactList": [
+		"As histórias despertam a curiosidade por assuntos novos.",
+		"Os desenhos ajudam a visualizar processos difíceis de descrever só com palavras.",
+		"A combinação de texto e imagem oferece outros caminhos para entender o conteúdo.",
+		"Conversar sobre as escolhas dos personagens pode estimular a leitura, o pensamento crítico e o contato com outras culturas."
+	],
+	"rights": "Todos os direitos reservados."
+}
