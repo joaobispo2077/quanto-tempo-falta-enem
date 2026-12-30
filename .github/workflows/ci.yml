@@ -122,10 +122,53 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # Only the 2027 candidate uses this environment. GitHub waits off-runner,
+  # then the UTC clock below enforces midnight in America/Sao_Paulo.
+  new-year:
+    name: ENEM 2027 · 01 Jan 00h Brasília
+    if: >-
+      (github.event_name == 'pull_request' && github.head_ref == 'release' &&
+       github.base_ref == 'master' && github.event.pull_request.base.sha == '737c64a7f19457068668b09c292c6ed3cb7bfa84') ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/release' &&
+       github.sha == vars.ENEM_2027_SHA)
+    environment: enem-2027-virada
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    steps:
+      - name: Verify the candidate and wait until midnight
+        env:
+          EXPECTED: ${{ vars.ENEM_2027_SHA }}
+          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test -n "$EXPECTED" && test "$EXPECTED" = "$CANDIDATE" || exit 1
+          target=$(date -u -d '2027-01-01T03:00:00Z' +%s)
+          delay=$((target - $(date -u +%s)))
+          # A missing or shortened environment timer must never release early.
+          if (( delay > 1800 )); then exit 1; fi
+          if (( delay > 0 )); then sleep "$delay"; fi
+          now=$(date -u +%s)
+          (( now >= target && now < target + 3600 ))
+      - name: Wait for the approved merge before publishing the GitHub release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..120}; do
+            status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...master" --jq .status) || status=unavailable
+            if [[ "$status" == ahead || "$status" == identical ]]; then exit 0; fi
+            sleep 10
+          done
+          echo 'The release commit did not reach master.' >&2
+          exit 1
+
   quality:
     # Only a PR run may satisfy the required gate, even if the same SHA was pushed.
     name: ${{ github.event_name == 'pull_request' && 'Quality gate' || 'Pipeline checks' }}
-    needs: [build, browsers]
+    needs: [build, browsers, new-year]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -133,12 +176,20 @@ jobs:
     steps:
       - name: Require the build and every browser to pass
         env:
+          WINDOW: ${{ needs.new-year.result }}
+          SCHEDULED: >-
+            ${{ (github.event_name == 'pull_request' && github.base_ref == 'master' && github.head_ref == 'release' &&
+                 github.event.pull_request.head.sha == vars.ENEM_2027_SHA) ||
+                (github.event_name == 'push' && github.ref == 'refs/heads/release' && github.sha == vars.ENEM_2027_SHA) }}
           BUILD: ${{ needs.build.result }}
           BROWSERS: ${{ needs.browsers.result }}
         run: |
           echo "Build $BUILD, browsers $BROWSERS"
           test "$BUILD" = success
           test "$BROWSERS" = success
+          if [[ "$SCHEDULED" == true || "$WINDOW" != skipped ]]; then
+            test "$WINDOW" = success
+          fi
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/release'
