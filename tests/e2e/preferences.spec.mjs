@@ -46,6 +46,7 @@ test('theme and language are independent and survive anchor navigation and back'
 	const menu = page.locator('#theme-menu');
 	await expect(menu.locator('[data-theme-choice]')).toHaveCount(themes.length);
 	await expect(menu.locator('[aria-pressed=true]')).toHaveAttribute('data-theme-choice', 'japanese');
+	await expect(menu.getByRole('button', { name: 'Nihon', exact: true })).toHaveAttribute('aria-pressed', 'true');
 	await page.keyboard.press('Escape');
 	await page.evaluate(() => { location.hash = 'pareto'; });
 	await page.locator('#language-toggle').click();

@@ -65,7 +65,7 @@ As prévias usam hora simulada apenas nos testes. A matriz inclui cinco temas, n
 
 <p align="center">
   <img alt="Escuro" src="tests/e2e/golden/hero-dark-360.png" width="23%" />
-  <img alt="Japonês" src="tests/e2e/golden/hero-japanese-360.png" width="23%" />
+  <img alt="Nihon" src="tests/e2e/golden/hero-japanese-360.png" width="23%" />
   <img alt="Mecânico" src="tests/e2e/golden/hero-flip-360.png" width="23%" />
   <img alt="Digital" src="tests/e2e/golden/hero-digital-360.png" width="23%" />
 </p>

@@ -19,7 +19,7 @@
 		"choices": [
 			"Claro",
 			"Escuro",
-			"Japonês",
+			"Nihon",
 			"Mecânico",
 			"Digital"
 		],
@@ -62,7 +62,7 @@
 		"choices": [
 			"Claro",
 			"Oscuro",
-			"Japonés",
+			"Nihon",
 			"Mecánico",
 			"Digital"
 		],
@@ -105,7 +105,7 @@
 		"choices": [
 			"Claro",
 			"Oscuro",
-			"Japonés",
+			"Nihon",
 			"Mecánico",
 			"Digital"
 		],
@@ -148,7 +148,7 @@
 		"choices": [
 			"Light",
 			"Dark",
-			"Japanese",
+			"Nihon",
 			"Mechanical",
 			"Digital"
 		],
@@ -191,7 +191,7 @@
 		"choices": [
 			"Clair",
 			"Sombre",
-			"Japonais",
+			"Nihon",
 			"Mécanique",
 			"Numérique"
 		],
@@ -234,7 +234,7 @@
 		"choices": [
 			"ライト",
 			"ダーク",
-			"和風",
+			"Nihon",
 			"機械式",
 			"デジタル"
 		],
@@ -277,7 +277,7 @@
 		"choices": [
 			"浅色",
 			"深色",
-			"日式",
+			"Nihon",
 			"机械",
 			"数字"
 		],
@@ -320,7 +320,7 @@
 		"choices": [
 			"淺色",
 			"深色",
-			"日式",
+			"Nihon",
 			"機械",
 			"數位"
 		],
@@ -363,7 +363,7 @@
 		"choices": [
 			"라이트",
 			"다크",
-			"일본풍",
+			"Nihon",
 			"기계식",
 			"디지털"
 		],
