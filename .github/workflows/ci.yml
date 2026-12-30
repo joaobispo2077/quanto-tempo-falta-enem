@@ -143,7 +143,8 @@ jobs:
           CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          test -n "$EXPECTED" && test "$EXPECTED" = "$CANDIDATE" || exit 1
+          test -n "$EXPECTED"
+          test "$EXPECTED" = "$CANDIDATE"
           target=$(date -u -d '2027-01-01T03:00:00Z' +%s)
           delay=$((target - $(date -u +%s)))
           # A missing or shortened environment timer must never release early.
@@ -157,7 +158,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for attempt in {1..120}; do
+          for _ in {1..120}; do
             status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...master" --jq .status) || status=unavailable
             if [[ "$status" == ahead || "$status" == identical ]]; then exit 0; fi
             sleep 10
