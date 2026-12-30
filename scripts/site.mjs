@@ -66,7 +66,7 @@ function hero(u, title, date, exam, estimate) {
 	<div class="footer-container">
 		${estimate ? `<span class="estimate-badge">${emblem}${estimate.badge}</span>` : ''}
 		<time id="deadline" datetime="${exam.gate}"><strong>${calendar}${u.day} &nbsp;·&nbsp; ${date(exam.gate, true)}</strong>
-			<span>${estimate ? estimate.estimatedGate : u.gate}</span></time>
+			${estimate ? '' : `<span>${u.gate}</span>`}</time>
 		<p id="status" role="status" data-closed="${closed}" data-pending="${u.pending}" data-estimate="${estimate?.notice ?? ''}">${fallback}</p>
 		<p class="quote" data-active="${u.quote}" data-rest="${u.rest}">${timePassed ? u.rest : u.quote}</p>
 	</div>

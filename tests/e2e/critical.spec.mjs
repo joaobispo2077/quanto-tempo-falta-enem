@@ -110,6 +110,10 @@ test.describe('without JavaScript', () => {
 	test('deadline, schedule, sources, examples and language links are available', async ({ page }) => {
 		await page.goto('/');
 		await expect(page.locator('time#deadline[datetime]')).toBeVisible();
+		const notice = 'Essa é uma estimativa. O Inep ainda não divulgou as datas oficiais do ENEM 2027.';
+		await expect(page.getByRole('status')).toHaveText(notice);
+		await expect(page.locator('.schedule .intro strong')).toHaveText(notice);
+		await expect(page.locator('.countdown')).not.toContainText(/portões/i);
 		await expect(page.locator('.quote')).toHaveText(motivation);
 		await expect(page.locator('.quote')).toHaveCSS('font-style', 'italic');
 		await expect(page.locator('#table-metadata-before-exam')).toBeVisible();

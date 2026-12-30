@@ -142,13 +142,13 @@ function checkContent(html, lang, u) {
 	if (estimate) {
 		const hero = blocks(body, 'section').find(tag => tag.class === 'countdown');
 		const schedule = blocks(body, 'section').find(tag => tag.id === 'table-metadata-before-exam');
-		for (const label of [estimate.badge, estimate.estimatedGate, estimate.notice]) {
+		for (const label of [estimate.badge, estimate.notice]) {
 			assert(textOf(hero.body).includes(normalize(label)), `Missing estimate notice in countdown: ${label}`);
 		}
 		for (const label of [estimate.notice, estimate.rationale, estimate.scheduleInfo]) {
 			assert(textOf(schedule.body).includes(normalize(label)), `Missing schedule explanation: ${label}`);
 		}
-		for (const label of [u.start, u.closed]) {
+		for (const label of [u.start, u.closed, u.gate]) {
 			assert(!text.includes(normalize(label)), `Unexpected official status in estimate: ${label}`);
 		}
 		for (const day of [exam.gate.slice(0, 10), exam.second]) {
