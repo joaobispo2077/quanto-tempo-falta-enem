@@ -39,40 +39,59 @@
 <br>
 
 <p align="center">
-  <img alt="Preview 1" src=".github/preview_1.png" width="50%" />
+  <img alt="Prévia do contador no tema claro com valores de demonstração" src="tests/e2e/golden/hero-light-1440.png" width="85%" />
 </p>
 
 ## :rocket: Tecnologias
 
-Esse projeto está sendo desenvolvido com as seguintes tecnologias:
-
-- [HTML](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
-- [CSS](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
-- [JavaScript](https://www.typescriptlang.orghttps://www.javascript.com)
+HTML, CSS e JavaScript nativos. O Node 24.10 ou superior gera os documentos e executa os testes. As fontes Cantata One e Roboto são locais. A fonte Motivation contém apenas o glifo 💪 de Noto Color Emoji 6.0.1, distribuído sob a SIL Open Font License.
 
 ## 💻 Projeto
 
-Esse projeto visa ajudar a estudantes se atentarem a quanto tempo falta para o ENEM, para que nesse ano ninguém se atrase 😄.
+O [Quanto tempo falta para o ENEM?](https://www.quantotempofaltaenem.com/) acompanha o fechamento dos portões do primeiro dia no horário de Brasília. Depois do prazo, o contador permanece zerado. A segunda prova aparece no cronograma.
+
+Para testar a versão local, use uma cópia de desenvolvimento com Node 24.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run preview
+```
+
+Abra [a prévia local](http://127.0.0.1:4173/). A publicação inclui apenas `dist/`. Os nove idiomas usam URLs próprias, com o português na raiz. A preferência de tema fica no navegador. As páginas continuam legíveis sem JavaScript.
 
 ## 🔖 Layout
 
-Clique no link para acessar o projeto e conferir o layout:
-
-- 📱 & 💻: [Quanto tempo falta para o ENEM?](https://quantotempofaltaproenem.vercel.app)
+As prévias usam hora simulada apenas nos testes. A matriz inclui cinco temas, nove idiomas e seis tamanhos entre 360 e 1920 px.
 
 <p align="center">
-  <img alt="Preview 1" src=".github/preview_1.png" width="40%" />
-  <img alt="Preview 2" src=".github/preview_2.png" width="40%" />
+  <img alt="Escuro" src="tests/e2e/golden/hero-dark-360.png" width="23%" />
+  <img alt="Japonês" src="tests/e2e/golden/hero-japanese-360.png" width="23%" />
+  <img alt="Mecânico" src="tests/e2e/golden/hero-flip-360.png" width="23%" />
+  <img alt="Digital" src="tests/e2e/golden/hero-digital-360.png" width="23%" />
 </p>
 
 ## ♻️ Como contribuir
 
-- Faça um fork desse repositório;
-- Cria uma branch com a sua feature: `git checkout -b minha-feature`;
-- Faça commit das suas alterações: `git commit -m 'feat: Minha nova feature'`;
-- Faça push para a sua branch: `git push origin minha-feature`.
+1. Crie uma branch `feature/**` e use Conventional Commits em inglês, por exemplo `feat(timer): add countdown themes`.
+2. Edite `scripts/site.mjs` e `content/`. Ao trocar de edição, confira o [cronograma do Inep](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/orientacoes/cronograma), registre as fontes em `content/exam.json` e revise horário, mensagem de encerramento, metadados e versões sem scripts nos nove idiomas. Preserve os testes de 2026 como referência histórica.
+3. Rode `npm run update` para sincronizar o HTML em português na raiz e gerar as nove páginas. Execute os comandos abaixo antes de abrir a PR.
 
-Depois que o merge da sua pull request for feito, você pode deletar a sua branch.
+```sh
+npm run check
+npm test
+npm run build
+npm run check:site
+npx playwright install chromium firefox webkit
+npm run test:e2e
+npm run test:performance
+npm run lighthouse
+```
+
+O CI distribui o mesmo pacote aos três navegadores. `FULL_MATRIX=1` ativa as 270 combinações e mede todas as aberturas móveis. `VISUAL=1` compara as seis imagens de referência no Chromium para Linux. Revise as imagens manualmente antes de aceitar mudanças. Os testes simulam o Analytics e os destinos comerciais.
+
+O limite de HTML, CSS e JavaScript próprios é de 25 KiB em gzip por idioma. A abertura móvel deve ficar em até 250 KiB de recursos próprios nos primeiros cinco segundos. Os relatórios ficam em `reports/`.
+
+Na revisão da prévia, valide a tradução, o leitor de tela, um aparelho físico, os links comerciais, a próxima data e os cabeçalhos HTTP. Confira o SHA e guarde o pacote anterior para reversão. A promoção do commit de `master` para `release` aciona o semantic-release após os testes. A publicação da hospedagem é independente da GitHub Release.
 
 ## :memo: Licença
 
