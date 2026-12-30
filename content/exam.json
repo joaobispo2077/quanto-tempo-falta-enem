@@ -1,24 +1,13 @@
 {
-  "gate": "2026-11-08T13:00:00-03:00",
-  "second": "2026-11-15",
-  "waiver": [
-    "2026-04-13",
-    "2026-04-30"
-  ],
-  "result": [
-    "2026-05-13"
-  ],
-  "appeals": [
-    "2026-05-13",
-    "2026-05-19"
-  ],
-  "registration": [
-    "2026-05-25",
-    "2026-06-12"
-  ],
-  "sources": [
-    "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/orientacoes/cronograma",
-    "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/pernambuco-participantes-ganham-mais-tempo-para-pedir-isencao-no-enem-2026/",
-    "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enem/enem-2026-portoes-sao-fechados-para-o-primeiro-dia-de-prova/"
-  ]
+	"edition": 2027,
+	"mode": "estimate",
+	"gate": "2027-11-07T13:00:00-03:00",
+	"second": "2027-11-14",
+	"waiver": [],
+	"result": [],
+	"appeals": [],
+	"registration": [],
+	"sources": [
+		"https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/orientacoes/cronograma"
+	]
 }

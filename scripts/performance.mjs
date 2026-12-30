@@ -1,3 +1,4 @@
+import exam from '../content/exam.json' with { type: 'json' };
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -90,7 +91,7 @@ async function sample(context, origin, path, locale, theme) {
 		const { lang, dataset } = document.documentElement;
 		return { lang, theme: dataset.theme, state: document.querySelector('.count')?.dataset.state };
 	});
-	if (active.lang !== locale || active.theme !== theme || active.state !== 'active') {
+	if (active.lang !== locale || active.theme !== theme || active.state !== (exam.mode === 'estimate' ? 'estimate' : 'active')) {
 		errors.push(`Unexpected page state: ${JSON.stringify(active)}`);
 	}
 	const resources = [...requests.values()];

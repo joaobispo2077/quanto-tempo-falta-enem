@@ -14,7 +14,7 @@ export const locales = {
 };
 export const themes = ['light', 'dark', 'japanese', 'flip', 'digital'];
 export const sizes = [[360, 800], [390, 844], [768, 1024], [1280, 800], [1440, 900], [1920, 1080]];
-export const deadline = Date.parse('2026-11-08T16:00:00Z');
+export const deadline = Date.parse('2027-11-07T16:00:00Z');
 export const start = deadline - (((128 * 24 + 9) * 60 + 36) * 60 + 24) * 1000;
 
 // No page or popup may contact a third party, even if a navigation test fails.
@@ -52,7 +52,7 @@ export async function open(page, { path = '/', theme, now } = {}) {
 }
 
 export async function expectTime(page, ...values) {
-	await expect(page.locator('.count')).toHaveAttribute('data-state', 'active');
+	await expect(page.locator('.count')).toHaveAttribute('data-state', 'estimate');
 	await expect(page.locator('#days, #hours, #minutes, #seconds')).toHaveText(values);
 }
 

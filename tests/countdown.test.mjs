@@ -1,7 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseDeadline, remaining } from '../countdown.js';
-import exam from '../content/exam.json' with { type: 'json' };
+import { countdownState, parseDeadline, remaining } from '../countdown.js';
+import current from '../content/exam.json' with { type: 'json' };
+import exam from './fixtures/2026.json' with { type: 'json' };
+
+test('2027 uses two tentative Sundays and no invented registration or exemption dates', () => {
+	assert.equal(current.mode, 'estimate');
+	assert.equal(current.edition, 2027);
+	assert.equal(current.gate, '2027-11-07T13:00:00-03:00');
+	assert.equal(current.second, '2027-11-14');
+	assert.equal(parseDeadline(current.gate), Date.UTC(2027, 10, 7, 16));
+	for (const key of ['waiver', 'result', 'appeals', 'registration']) assert.deepEqual(current[key], []);
+});
 
 test('2026 calendar distinguishes the gate deadline and exam dates', () => {
 	assert.equal(parseDeadline(exam.gate), Date.UTC(2026, 10, 8, 16));
@@ -10,6 +20,17 @@ test('2026 calendar distinguishes the gate deadline and exam dates', () => {
 	assert.deepEqual(exam.result, ['2026-05-13']);
 	assert.deepEqual(exam.appeals, ['2026-05-13', '2026-05-19']);
 	assert.deepEqual(exam.registration, ['2026-05-25', '2026-06-12']);
+});
+
+test('only an official deadline can close the gates', () => {
+	assert.equal(countdownState(1, 'estimate'), 'estimate');
+	assert.equal(countdownState(1, 'official'), 'active');
+	for (const left of [0, -1, -604800000]) {
+		assert.equal(countdownState(left, 'estimate'), 'pending');
+		assert.equal(countdownState(left, 'official'), 'closed');
+	}
+	for (const mode of ['estimate', 'official']) assert.equal(countdownState(NaN, mode), 'pending');
+	assert.equal(countdownState(1, 'unknown'), 'pending');
 });
 
 test('reject missing dates, impossible dates and device-local time', () => {

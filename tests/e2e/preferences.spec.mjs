@@ -1,4 +1,5 @@
 import { test, expect, chooseTheme, locales, themes, open, expectTime } from './site.mjs';
+import estimates from '../../content/estimate.json' with { type: 'json' };
 
 function opacity(control) {
 	return control.evaluate(node => {
@@ -93,7 +94,26 @@ test.describe('static localized documents', () => {
 			const response = await page.goto(path);
 			expect(response.status()).toBe(200);
 			await expect(page.locator('html')).toHaveAttribute('lang', lang);
-			await expect(page.locator('#deadline')).toContainText('2026');
+			const labels = estimates[lang];
+			await expect(page.locator('#deadline')).toContainText('2027');
+			await expect(page.locator('.countdown .estimate-badge')).toContainText(labels.badge);
+			await expect(page.locator('#status')).toHaveText(labels.notice);
+			await expect(page.locator('#status')).toBeVisible();
+			await expect(page.locator('.schedule')).toContainText(labels.rationale);
+			const cards = page.locator('.exam-days > *');
+			await expect(cards).toHaveCount(2);
+			for (const card of await cards.all()) await expect(card).toContainText(labels.tentative);
+			await expect(page.locator('.schedule tr')).toHaveCount(6);
+			for (const row of (await page.locator('.schedule tr').all()).slice(0, 4)) {
+				await expect(row.locator('th')).toHaveText(labels.tentative);
+				await expect(row.locator('time')).toHaveCount(0);
+			}
+			const sessionDates = page.locator('.schedule tr time');
+			await expect(sessionDates).toHaveCount(2);
+			await expect(page.locator('.schedule tr th').filter({ hasText: labels.tentative })).toHaveCount(6);
+			await expect(sessionDates.first()).toHaveAttribute('datetime', '2027-11-07');
+			await expect(sessionDates.last()).toHaveAttribute('datetime', '2027-11-14');
+			await expect(page.locator('footer')).toContainText('2020–2027');
 			await expect(page.locator('#table-metadata-before-exam')).toBeVisible();
 			await expect(page.locator('#pareto')).toBeVisible();
 			await expect(page.locator('#guides')).toBeVisible();

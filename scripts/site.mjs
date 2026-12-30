@@ -1,5 +1,6 @@
 import ui from '../content/ui.json' with { type: 'json' };
-import exam from '../content/exam.json' with { type: 'json' };
+import estimates from '../content/estimate.json' with { type: 'json' };
+import currentExam from '../content/exam.json' with { type: 'json' };
 import links from '../content/links.json' with { type: 'json' };
 
 export const base = 'https://www.quantotempofaltaenem.com';
@@ -13,7 +14,6 @@ const subjects = ['biology', 'physics', 'math'];
 const shelves = [[0, 5, 7], [1, 3, 6, 8], [2, 4, 9]];
 export const books = ['biologia-molecular', 'eletricidade', 'algebra-linear', 'fisica-mecanica-classica',
 	'estatistica', 'fisiologia', 'dinamica-fluidos', 'bioquimica', 'circuitos-eletronicos', 'numeros-complexos'];
-const year = exam.gate.slice(0, 4);
 const flags = lang => `<span class="flag" aria-hidden="true" style="--row:${locales.indexOf(lang)}"></span>`;
 const join = (items, render) => items.map(render).join('\n');
 const list = items => `<ul>${join(items, item => `<li>${item}</li>`)}</ul>`;
@@ -48,10 +48,14 @@ function preferences(lang, u) {
 </div>`;
 }
 
-function hero(u, title, date) {
+function hero(u, title, date, exam, estimate) {
+	const timePassed = Date.parse(exam.gate) <= Date.now();
+	const closed = u.closed + ' ' + u.pending;
+	const fallback = estimate ? estimate.notice : timePassed ? closed : '';
+	const emblem = icon('M12 3a9 9 0 1 1-6.36 2.64M12 7v5l3 2M8 2v4H4', 16);
 	return `<section class="countdown" aria-labelledby="title">
 	<h1 id="title">${u.title}</h1>
-	<div role="timer" aria-label="${title}" aria-live="off">
+	<div role="timer" aria-label="${title}" aria-live="off" aria-describedby="status">
 		<ul class="count" data-state="pending">
 			${join(['days', 'hours', 'minutes', 'seconds'], (id, i) => `<li>
 				<div class="display"><span class="value" id="${id}">--</span><span data-face aria-hidden="true"></span></div>
@@ -60,30 +64,35 @@ function hero(u, title, date) {
 		</ul>
 	</div>
 	<div class="footer-container">
+		${estimate ? `<span class="estimate-badge">${emblem}${estimate.badge}</span>` : ''}
 		<time id="deadline" datetime="${exam.gate}"><strong>${calendar}${u.day} &nbsp;·&nbsp; ${date(exam.gate, true)}</strong>
-			<span>${u.gate}</span></time>
-		<p id="status" role="status" data-closed="${u.closed} ${u.pending}" data-pending="${u.pending}">${u.closed} ${u.pending}</p>
-		<p class="quote" data-active="${u.quote}" data-rest="${u.rest}">${u.rest}</p>
+			<span>${estimate ? estimate.estimatedGate : u.gate}</span></time>
+		<p id="status" role="status" data-closed="${closed}" data-pending="${u.pending}" data-estimate="${estimate?.notice ?? ''}">${fallback}</p>
+		<p class="quote" data-active="${u.quote}" data-rest="${u.rest}">${timePassed ? u.rest : u.quote}</p>
 	</div>
 </section>`;
 }
 
-function schedule(u, s, date) {
+function schedule(u, s, date, exam, estimate) {
+	function dateCell(dates) {
+		if (!dates.length) return estimate.tentative;
+		return dates.map(time).join(' – ') + (estimate ? `<small>${estimate.tentative}</small>` : '');
+	}
 	const first = exam.gate.slice(0, 10);
 	const time = day => `<time datetime="${day}">${date(day)}</time>`;
 	const rows = ['waiver', 'result', 'appeals', 'registration'].map(key => [exam[key], u[key]]);
 	rows.push([[first], u.day + ' · ' + u.firstSubjects], [[exam.second], u.next + ' · ' + u.secondSubjects]);
 	return `<section id="table-metadata-before-exam" class="schedule wrap">
 	<p class="eyebrow">${u.dates}</p>
-	<h2 id="schedule-heading">${u.schedule} ${year}</h2>
-	<p class="intro">${u.start}</p>
+	<h2 id="schedule-heading">${u.schedule} ${exam.edition}</h2>
+	<p class="intro">${estimate ? `<strong>${estimate.notice}</strong> ${estimate.rationale}` : u.start}</p>
 	<div class="exam-days">
-		${join([first, exam.second], (day, i) => `<div><span class="eyebrow">${i === 0 ? u.day : u.next}</span>${time(day)}</div>`)}
+		${join([first, exam.second], (day, i) => `<div><span class="eyebrow">${i === 0 ? u.day : u.next}${estimate ? ` · ${estimate.tentative}` : ''}</span>${time(day)}</div>`)}
 	</div>
 	<table aria-labelledby="schedule-heading"><tbody>
-		${join(rows, ([dates, label]) => `<tr><th scope="row">${dates.map(time).join(' – ')}</th><td>${label}</td></tr>`)}
+		${join(rows, ([dates, label]) => `<tr><th scope="row">${dateCell(dates)}</th><td>${label}</td></tr>`)}
 	</tbody></table>
-	<p>${u.duration}</p>
+	<p>${estimate ? estimate.scheduleInfo : u.duration}</p>
 	${external('participant', u.portal, 'primary')}
 	<p class="eyebrow">${u.sources}</p>
 	${external('educa', 'Educa Mais Brasil', 'source', 'pt-BR')}
@@ -144,21 +153,23 @@ function guides(s) {
 		<h3>${s.impact}</h3>${list(s.impactList)}${external('impact', 'Unilasalle · PDF', 'source', 'pt-BR')}
 	</div>
 </section>
-<footer class="tinted">© 2025–${year} Softcube 42. ${s.rights}</footer>`;
+<footer class="tinted">© 2020–2027 Softcube 42. ${s.rights}</footer>`;
 }
 
-export function page(lang, s) {
+export function page(lang, s, exam = currentExam) {
+	if (!['official', 'estimate'].includes(exam.mode)) throw Error('Unknown exam mode');
+	const estimate = exam.mode === 'estimate' ? estimates[lang] : null;
 	const u = ui[lang];
 	const title = u.title.replace('\n', /^(ja|zh)/.test(lang) ? '' : ' ');
 	const date = (iso, full = false) => new Intl.DateTimeFormat(lang, {
 		day: 'numeric', month: 'long', year: full ? 'numeric' : undefined, timeZone: 'America/Sao_Paulo',
 	}).format(new Date(iso.slice(0, 10) + 'T12:00:00Z'));
-	const description = `${u.schedule} ${year}. ${u.start} ${u.pending}`;
+	const description = estimate ? estimate.description : `${u.schedule} ${exam.edition}. ${u.start}`;
 	const url = base + route(lang);
 	const image = base + '/assets/img/share.jpg';
 	const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url, description, inLanguage: lang, image };
 	return `<!doctype html>
-<html lang="${lang}" data-theme="light">
+<html lang="${lang}" data-theme="light" data-edition-mode="${exam.mode}">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -202,8 +213,8 @@ export function page(lang, s) {
 <body>
 ${preferences(lang, u)}
 <main class="main">
-${hero(u, title, date)}
-${schedule(u, s, date)}
+${hero(u, title, date, exam, estimate)}
+${schedule(u, s, date, exam, estimate)}
 ${study(s)}
 ${guides(s)}
 </main>

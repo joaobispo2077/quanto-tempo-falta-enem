@@ -317,6 +317,28 @@ h1 { font-size: clamp(1.875rem,3.7vw,3.6875rem); line-height: 1.48; }
 }
 .unit { font-size: 1.1875rem; color: var(--unit); line-height: 1.25; font-weight: 500; }
 .footer-container { min-height: 125px; font-size: 1.125rem; max-width: 100%; }
+[data-edition-mode="estimate"] .countdown { --gap: 32px; }
+.estimate-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 9px;
+	border: 1px dashed currentColor;
+	border-radius: 99px;
+	padding: 3px 12px;
+	color: var(--accent);
+	background: var(--tint);
+	font-size: .8125rem;
+	font-weight: 700;
+	line-height: 18px;
+}
+[data-edition-mode="estimate"] #status {
+	max-width: 38em;
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.4;
+}
+.schedule th small { display: block; font-size: .825rem; color: var(--body); font-weight: 400; }
 #deadline { display: block; }
 #deadline strong { display: flex; align-items: center; justify-content: center; gap: 9px; color: var(--ink); font-size: 1.25rem; }
 #deadline svg { color: var(--accent); }
@@ -556,6 +578,8 @@ footer { font-size: .9375rem; padding: 32px; text-align: center; }
 	.display { font-size: 58px; }
 	.unit { font-size: 1rem; }
 	:is([data-theme="digital"],[data-theme="flip"]) .unit { font-size: .84rem; }
+	[data-edition-mode="estimate"] .countdown { --gap: 22px; padding-block: 76px 82px; }
+	[data-edition-mode="estimate"] #status { font-size: .875rem; }
 	.footer-container { min-height: 140px; font-size: .9375rem; }
 	#deadline strong { font-size: 1rem; min-height: 30px; }
 	#deadline span { line-height: 26px; }

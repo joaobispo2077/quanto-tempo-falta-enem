@@ -48,7 +48,7 @@ HTML, CSS e JavaScript nativos. O Node 24.10 ou superior gera os documentos e ex
 
 ## 💻 Projeto
 
-O [Quanto tempo falta para o ENEM?](https://www.quantotempofaltaenem.com/) acompanha o fechamento dos portões do primeiro dia no horário de Brasília. Depois do prazo, o contador permanece zerado. A segunda prova aparece no cronograma.
+O [Quanto tempo falta para o ENEM?](https://www.quantotempofaltaenem.com/) acompanha o fechamento dos portões do primeiro dia no horário de Brasília. No modo `official`, o contador permanece zerado após o fechamento do primeiro dia. No modo `estimate`, ele identifica o prazo como estimativa e volta ao estado de espera quando essa previsão expira. A segunda prova aparece no cronograma e não reinicia o relógio.
 
 Para testar a versão local, use uma cópia de desenvolvimento com Node 24.
 
@@ -73,7 +73,7 @@ As prévias usam hora simulada apenas nos testes. A matriz inclui cinco temas, n
 ## ♻️ Como contribuir
 
 1. Crie uma branch `feature/**` e use Conventional Commits em inglês, por exemplo `feat(timer): add countdown themes`.
-2. Edite `scripts/site.mjs` e `content/`. Ao trocar de edição, confira o [cronograma do Inep](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/orientacoes/cronograma), registre as fontes em `content/exam.json` e revise horário, mensagem de encerramento, metadados e versões sem scripts nos nove idiomas. Preserve os testes de 2026 como referência histórica.
+2. Edite `scripts/site.mjs` e `content/`. Ao trocar de edição, confira o [cronograma do Inep](https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/orientacoes/cronograma), registre as fontes em `content/exam.json` e revise horário, mensagem de encerramento, metadados e versões sem scripts nos nove idiomas. Mantenha `mode` em `estimate` até o Inep confirmar a data e a hora. Revise `content/estimate.json` quando mudar a previsão. Ao publicar o calendário oficial, use `official` e confira as datas, as etapas e as referências dos testes. Preserve os testes de 2026 como referência histórica.
 3. Rode `npm run update` para sincronizar o HTML em português na raiz e gerar as nove páginas. Execute os comandos abaixo antes de abrir a PR.
 
 ```sh

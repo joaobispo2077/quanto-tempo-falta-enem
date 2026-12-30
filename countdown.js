@@ -13,6 +13,13 @@ export function remaining(milliseconds) {
 		Math.floor(seconds / 60) % 60, seconds % 60].map(n => String(n).padStart(2, '0'));
 }
 
+export function countdownState(left, mode) {
+	if (!Number.isFinite(left)) return 'pending';
+	if (mode === 'estimate') return left > 0 ? 'estimate' : 'pending';
+	if (mode === 'official') return left > 0 ? 'active' : 'closed';
+	return 'pending';
+}
+
 const segments = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
 const positions = ['7 6', '57 6', '57 56', '7 106', '7 56', '7 6', '7 56'];
 
@@ -55,14 +62,14 @@ function init() {
 	function update(animate = false) {
 		clearTimeout(timeout);
 		const left = deadline - Date.now();
-		const state = !Number.isFinite(left) ? 'pending' : left > 0 ? 'active' : 'closed';
+		const state = countdownState(left, root.dataset.editionMode);
 		if (renderedState !== state) {
 			renderedState = state;
 			timer.dataset.state = state;
-			quote.textContent = state === 'active' ? quote.dataset.active : quote.dataset.rest;
+			quote.textContent = state === 'active' || state === 'estimate' ? quote.dataset.active : quote.dataset.rest;
 			status.textContent = state === 'active' ? '' : status.dataset[state];
 		}
-		remaining(left).forEach((value, index) => {
+		remaining(state === 'pending' ? NaN : left).forEach((value, index) => {
 			const { text, face } = cells[index];
 			const previous = text.textContent;
 			if (animate && previous === value) return;

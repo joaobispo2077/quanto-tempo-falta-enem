@@ -3,6 +3,7 @@ import { hash } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import exam from '../content/exam.json' with { type: 'json' };
+import estimates from '../content/estimate.json' with { type: 'json' };
 import links from '../content/links.json' with { type: 'json' };
 import ui from '../content/ui.json' with { type: 'json' };
 import { base, books, route } from './site.mjs';
@@ -17,6 +18,9 @@ const pages = {};
 const read = file => readFileSync('dist/' + file, 'utf8');
 
 assert.deepEqual(new Set(Object.keys(ui)), new Set(languages));
+assert.deepEqual(new Set(Object.keys(estimates)), new Set(languages));
+assert(['estimate', 'official'].includes(exam.mode), 'Unknown deadline mode');
+assert.equal(String(exam.edition), exam.gate.slice(0, 4));
 assert.equal(new Set(Object.values(links)).size, 20);
 assert.equal(books.length, 10);
 const allowed = [
@@ -64,7 +68,9 @@ function one(items, label) {
 }
 
 function checkHead(html, lang, u, url) {
-	assert.equal(one(tags(html, 'html'), 'html').lang, lang);
+	const root = one(tags(html, 'html'), 'html');
+	assert.equal(root.lang, lang);
+	assert.equal(root['data-edition-mode'], exam.mode);
 	const head = one(blocks(html, 'head'), 'head').body;
 	const title = u.title.replace('\n', /^(ja|zh)/.test(lang) ? '' : ' ');
 	assert.equal(textOf(one(blocks(head, 'title'), 'title').body), normalize(title));
@@ -74,6 +80,7 @@ function checkHead(html, lang, u, url) {
 	assert.match(value('viewport'), /width\s*=\s*device-width/);
 	const description = value('description');
 	assert(description?.includes('ENEM') && description.includes(exam.gate.slice(0, 4)), 'Missing localized description or exam year');
+	if (exam.mode === 'estimate') assert.equal(description, estimates[lang].description);
 	assert(!meta.some(tag => /noindex|none/i.test(tag.content) && /robots|bot/i.test(tag.name)), 'Indexing disabled');
 	const image = base + '/assets/img/share.jpg';
 	for (const [key, expected] of Object.entries({
@@ -130,8 +137,27 @@ function checkContent(html, lang, u) {
 	}
 	const times = blocks(body, 'time');
 	assert.equal(one(times.filter(tag => tag.id === 'deadline'), 'deadline').datetime, exam.gate);
+	assert(textOf(one(blocks(body, 'footer'), 'footer').body).includes('2020–2027'));
+	const estimate = exam.mode === 'estimate' && estimates[lang];
+	if (estimate) {
+		const hero = blocks(body, 'section').find(tag => tag.class === 'countdown');
+		const schedule = blocks(body, 'section').find(tag => tag.id === 'table-metadata-before-exam');
+		for (const label of [estimate.badge, estimate.estimatedGate, estimate.notice]) {
+			assert(textOf(hero.body).includes(normalize(label)), `Missing estimate notice in countdown: ${label}`);
+		}
+		for (const label of [estimate.notice, estimate.rationale, estimate.scheduleInfo]) {
+			assert(textOf(schedule.body).includes(normalize(label)), `Missing schedule explanation: ${label}`);
+		}
+		for (const label of [u.start, u.closed]) {
+			assert(!text.includes(normalize(label)), `Unexpected official status in estimate: ${label}`);
+		}
+		for (const day of [exam.gate.slice(0, 10), exam.second]) {
+			assert.equal(times.filter(tag => tag.datetime === day).length, 2, 'Expected the exam date in its card and table row');
+		}
+	}
 	const rows = blocks(body, 'tr').map(({ body }) => ({
 		label: textOf(one(blocks(body, 'td'), 'schedule label').body),
+		dateText: textOf(one(blocks(body, 'th'), 'schedule date').body),
 		dates: tags(body, 'time').map(tag => tag.datetime),
 	}));
 	assert.equal(rows.length, 6);
@@ -141,6 +167,7 @@ function checkContent(html, lang, u) {
 	]) {
 		const row = one(rows.filter(row => row.label === normalize(label)), label);
 		assert.deepEqual(row.dates, dates, label);
+		if (estimate) assert(row.dateText.includes(estimate.tentative), `Missing tentative date warning for ${label}`);
 	}
 	assert.equal(s.methods.length, 3);
 	assert.equal(s.subjects.length, 3);
@@ -151,7 +178,9 @@ function checkContent(html, lang, u) {
 			assert(text.includes(normalize(item)), `Missing static content in ${method.title}: ${item.slice(0, 48)}`);
 		}
 	}
-	for (const label of [...u.units, u.gate, u.start, u.duration, u.pending, u.rest, s.disclaimer, ...s.subjects]) {
+	const clockLabels = estimate ? [] : [u.gate, u.start, u.duration];
+	assert([u.quote, u.rest].some(label => text.includes(normalize(label))), 'Missing motivational phrase');
+	for (const label of [...u.units, ...clockLabels, s.disclaimer, ...s.subjects]) {
 		assert(text.includes(normalize(label)), `Missing static content: ${label}`);
 	}
 	for (const [i, book] of books.entries()) {
