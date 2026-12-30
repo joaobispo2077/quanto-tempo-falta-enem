@@ -83,6 +83,7 @@ jobs:
       VISUAL: ${{ matrix.browser == 'chromium' && '1' || '0' }}
       FULL_MATRIX: >-
         ${{ matrix.browser == 'chromium' && (
+          github.event_name == 'pull_request' ||
           github.event_name == 'schedule' ||
           github.event_name == 'workflow_dispatch' ||
           github.ref == 'refs/heads/master' ||
@@ -122,7 +123,8 @@ jobs:
           retention-days: 7
 
   quality:
-    name: ${{ startsWith(github.ref, 'refs/heads/feature/') && 'Feature checks' || 'Quality gate' }}
+    # Only a PR run may satisfy the required gate, even if the same SHA was pushed.
+    name: ${{ github.event_name == 'pull_request' && 'Quality gate' || 'Pipeline checks' }}
     needs: [build, browsers]
     if: always()
     runs-on: ubuntu-24.04
