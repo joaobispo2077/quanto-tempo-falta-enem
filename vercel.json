@@ -1,0 +1,29 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"buildCommand": "npm run build && npm run check:site",
+	"outputDirectory": "dist",
+	"trailingSlash": true,
+	"redirects": [
+		{
+			"source": "/index.html",
+			"destination": "/",
+			"permanent": true
+		},
+		{
+			"source": "/:locale(es-419|es-es|en|fr|ja|zh-hans|zh-hant|ko)/index.html",
+			"destination": "/:locale/",
+			"permanent": true
+		}
+	],
+	"headers": [
+		{
+			"source": "/assets/(.*)",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=86400"
+				}
+			]
+		}
+	]
+}

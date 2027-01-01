@@ -1,0 +1,186 @@
+{
+	"preparation": "Exam prep",
+	"title": "Study techniques",
+	"intro": "Choose a technique to see how to use it with ENEM questions.",
+	"technique": "Technique",
+	"view": "View examples",
+	"benefits": "How it helps",
+	"ai": "How to use AI",
+	"examples": "ENEM examples",
+	"reference": "Reference",
+	"back": "Back to techniques",
+	"methods": [
+		{
+			"name": "Feynman",
+			"title": "The Feynman technique",
+			"alt": "A student explains a diagram on the chalkboard to a classmate.",
+			"caption": "Explaining a topic in your own words helps you spot what you still need to review.",
+			"description": "Nobel Prize–winning physicist Richard Feynman had a gift for explaining complex ideas in simple terms. To try the technique he inspired, pick a topic, close your notebook and teach it to someone who has never studied it. Each time you get stuck or use a word you can’t define, jot down a question. Check that point in your notes and try again, this time with an everyday example. If you’re studying on your own, give the explanation out loud or write it down.",
+			"benefits": [
+				"Helps you see how ideas fit together.",
+				"Reveals gaps in your understanding.",
+				"Encourages you to question ideas and think for yourself."
+			],
+			"ai": [
+				"Share your explanation with ChatGPT, Grok, Meta AI, Gemini or DeepSeek. Ask it to pose questions a beginner might ask.",
+				"Ask if you skipped any steps in your reasoning.",
+				"Check the suggestions against your study materials and rewrite the parts that raised questions."
+			],
+			"examples": [
+				[
+					"Philosophy (Kant’s ethics)",
+					"“Is it morally right to lie to protect a friend?” Use this dilemma to explain Kant’s categorical imperative. Ask ChatGPT to argue the utilitarian case and compare the two arguments."
+				],
+				[
+					"Biology (Ecology)",
+					"Tell the story of a carbon atom’s journey through nature. Ask AI to point out any processes you missed in the carbon cycle, such as combustion."
+				],
+				[
+					"Mathematics (Linear functions)",
+					"A delivery costs R$5 plus R$2 per kilometer. Explain how the price changes with distance and ask AI to check your reasoning."
+				],
+				[
+					"Literature (Modernism)",
+					"Summarize the key ideas of Brazilian Modernism. Ask AI to play an exchange student with questions about the movement’s historical and cultural context."
+				]
+			]
+		},
+		{
+			"name": "Pomodoro",
+			"title": "The Pomodoro technique",
+			"alt": "A student writes in her notebook next to a tomato-shaped timer.",
+			"caption": "Alternate short periods of focused study with breaks to rest.",
+			"description": "In the 1980s, Francesco Cirillo used a tomato-shaped kitchen timer to organize his study time. That’s how the technique got its name. Pomodoro means tomato in Italian. To get started, choose a specific task, such as solving three geometry problems. Set a timer for 25 minutes and focus on that task. When the timer goes off, make a note of where you stopped and take a 5-minute break. After four rounds, take a longer break. A clock or your phone’s timer is enough to try it out and find a rhythm that fits your day.",
+			"benefits": [
+				"Helps you focus on one task at a time.",
+				"Makes room for rest before fatigue sets in.",
+				"Makes it easier to build a study habit."
+			],
+			"ai": [
+				"Tell AI when you’re free and ask for a weekly study schedule that includes breaks.",
+				"Ask for a specific goal you can reach in each 25-minute session.",
+				"At the end of each session, summarize what you learned. After your break, ask ChatGPT to review your summary."
+			],
+			"examples": [
+				[
+					"Biology (Human physiology)",
+					"Study one body system per session. After your break, ask ChatGPT to quiz you on the functions of the organs you just studied."
+				],
+				[
+					"Mathematics (Solid geometry)",
+					"Focus on one solid per session. Ask AI for a real-life problem, such as calculating the volume of a cylindrical water tank."
+				],
+				[
+					"Geography (Agricultural geography)",
+					"Study large landholdings in one session and the environmental effects of land use in the next. Write a paragraph connecting the two and ask AI to review your argument."
+				],
+				[
+					"History (The Vargas era)",
+					"Set aside one session for each phase of the Vargas era in Brazil. Ask ChatGPT for multiple-choice questions at the end of each session and explain why you picked each answer."
+				]
+			]
+		},
+		{
+			"name": "Pareto",
+			"title": "The Pareto principle (80/20)",
+			"alt": "A student looks at a balance with books on the 20% side and a trophy on the 80% side.",
+			"caption": "Use the 80/20 idea to decide what to review first. The proportions vary from person to person.",
+			"description": "In the 19th century, Italian economist Vilfredo Pareto observed that a small share of the population owned much of Italy’s land. The idea that a few factors can account for a large share of an outcome became known as the Pareto principle. To use it for the ENEM, group mistakes from recent practice tests by topic and see which ones keep coming up. Start your review there and set aside time for the other subjects too. The 80/20 ratio is a planning aid. It can’t predict your score or what will be on the exam.",
+			"benefits": [
+				"Helps you decide where to start reviewing.",
+				"Draws attention to difficulties that affect several questions.",
+				"Lets you track progress from one practice test to the next."
+			],
+			"ai": [
+				"Ask AI to group the questions you missed on past exams by topic.",
+				"Check the original questions against the official answer key. Ask for practice exercises targeting your most frequent mistakes.",
+				"Request a plan that gives these topics more time while including the others. Adjust it after your next practice test."
+			],
+			"examples": [
+				[
+					"Biology (Ecology)",
+					"Review ecological relationships and natural cycles. Show AI your answers and ask it to identify concepts you mixed up more than once."
+				],
+				[
+					"Mathematics (Arithmetic)",
+					"Sort your mistakes into percentages, the rule of three, ratios and proportions. Ask ChatGPT for shopping and discount problems on the topic you find hardest."
+				],
+				[
+					"Literature (Romanticism and Modernism)",
+					"Choose excerpts from past exams. Ask AI to compare authors and styles from the two movements, then look for those differences in the texts."
+				],
+				[
+					"Geography (Demography)",
+					"Use graphs on migration, urbanization and inequality. Ask ChatGPT for questions about how to interpret them and use the data to support your answers."
+				]
+			]
+		}
+	],
+	"notes": "Sources and responsibility",
+	"disclaimer": "This is an independent, unofficial ENEM site. The study examples draw on past ENEM exams. Check the official INEP website for exam dates, notices, schedules and changes.",
+	"materials": "Combine past papers and class notes with other ways to review. The manga guides featured here are in Portuguese and use illustrated stories to explain science and math concepts.",
+	"official": "INEP · Official ENEM website",
+	"library": "Library",
+	"guides": "Manga guides",
+	"guidesIntro": "Review with comics.",
+	"subjects": [
+		"Biology",
+		"Physics",
+		"Mathematics"
+	],
+	"search": "Search Amazon",
+	"more": "Find more guides",
+	"backSubjects": "Back to subjects",
+	"books": [
+		[
+			"Molecular biology",
+			"DNA, genes and proteins"
+		],
+		[
+			"Electricity",
+			"Voltage, current and resistance"
+		],
+		[
+			"Linear algebra",
+			"Vectors and matrices"
+		],
+		[
+			"Classical mechanics",
+			"Force and motion"
+		],
+		[
+			"Statistics",
+			"Graphs, mean and spread"
+		],
+		[
+			"Physiology",
+			"Organs and body systems"
+		],
+		[
+			"Fluid dynamics",
+			"Pressure and flow"
+		],
+		[
+			"Biochemistry",
+			"Enzymes and metabolism"
+		],
+		[
+			"Electronic circuits",
+			"Current and transistors"
+		],
+		[
+			"Complex numbers",
+			"Real and imaginary parts"
+		]
+	],
+	"origin": "How did the guides start?",
+	"originText": "The series began in Japan, where subject experts teamed up with manga artists to teach science and math through comics. The books reached schools and libraries in other countries, including the United States. Novatec publishes the Portuguese editions in Brazil. To study with a guide, pick a scene, explain the concept in your own words and try a question on it.",
+	"impact": "Impact on society",
+	"impactList": [
+		"Stories can spark curiosity about unfamiliar subjects.",
+		"Drawings help readers picture processes that are hard to describe in words alone.",
+		"Pairing words with images gives readers more ways to understand a concept.",
+		"Discussing characters’ choices can encourage reading, critical thinking and an interest in other cultures."
+	],
+	"rights": "All rights reserved."
+}
